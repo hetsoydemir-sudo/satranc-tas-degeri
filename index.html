@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satranç taşlarının değeri</title>
+<meta name="description" content="Piyon 1 ise at, fil, kale ve vezir kaç eder? 420 binden fazla oyunla ölçtük: at 3,68, fil 3,85, kale 5,58, vezir 11,45.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Vezir dokuz değil, on bir buçuk piyon eder">
+<meta property="og:description" content="Satranç taşlarının değerini tablolardan aktarmak yerine 420 binden fazla oyunla ölçtük.">
+<meta property="og:url" content="https://hetsoydemir-sudo.github.io/satranc-tas-degeri/">
+<meta property="og:image" content="https://hetsoydemir-sudo.github.io/satranc-tas-degeri/onizleme.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Satranç tahtası üzerinde taşların kitaptaki ve ölçülen değerleri">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a4257">
+<link rel="canonical" href="https://hetsoydemir-sudo.github.io/satranc-tas-degeri/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 0 180 180'%3E%3Crect x='-40' width='180' height='180' fill='%230a4257'/%3E%3Cg transform='translate(8 14) scale(.84)'%3E%3Cpath fill='%23fff' d='M50 176L89.5 176C90.5 176 91 175.4 91 174.2L91 168C91 165.5 89.4 164 87 163.6C86 159 81 156 78 150.5C67 138 61.5 114 60 78L70.5 75C72.6 74 72.6 70.2 70.5 69.2L63 67.2C63 65 62.6 63.6 62 62C68.5 52 74 40 78.5 23.5L68.2 34.5L64.4 17.5L56.6 32.6L53.6 18.8C56.4 17.4 58 15 58 12.2C58 7.6 54.4 4.4 50 4.4C45.6 4.4 42 7.6 42 12.2C42 15 43.6 17.4 46.4 18.8L43.4 32.6L35.6 17.5L31.8 34.5L21.5 23.5C26 40 31.5 52 38 62C37.4 63.6 37 65 37 67.2L29.5 69.2C27.4 70.2 27.4 74 29.5 75L40 78C38.5 114 33 138 22 150.5C19 156 14 159 13 163.6C10.6 164 9 165.5 9 168L9 174.2C9 175.4 9.5 176 10.5 176L50 176Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="yazi/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="yazi/serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(yazi/archivo.woff2) format("woff2");font-weight:400 750;font-stretch:88% 112%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(yazi/serif.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;
+--zemin:#fff;--murekkep:#10242d;--ikincil:#4c616b;--cizgi:#d3dee2;--olcum:#067398;--gozlem:#b03557;--kitap:#6f8089;
+--alan:#0a4257;--a1:#0f4c63;--a2:#083a4d;--k1:#1f6a87;--k2:#185e79;--e1:#4aa3c4;--e2:#3d95b7;--alanyazi:#bfd6df;
+--kare1:#e7eef1;--kare2:#b9cbd3;--beyaz:#fff;--siyah:#10242d}
+@media(prefers-color-scheme:dark){:root{--zemin:#0c1a1f;--murekkep:#e8f0f2;--ikincil:#a3b6be;--cizgi:#263a42;--olcum:#48a9ca;--gozlem:#dc5c80;--kitap:#8a9ca5;--kare1:#6e8a95;--kare2:#49646f;--siyah:#081317}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 1.125rem/1.62 "Source Serif 4",Georgia,"Times New Roman",serif;font-optical-sizing:auto;overflow-wrap:break-word}
+h1,h2,h3,table,button,summary,legend,label,figcaption,dt,.a{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.kap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4.6vw,60px)}
+h1{font-size:clamp(2.35rem,6.4vw,5.4rem);line-height:1.02;font-weight:680;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1 span{white-space:nowrap}
+h2{font-size:clamp(1.75rem,3.3vw,2.6rem);line-height:1.1;font-weight:660;letter-spacing:-.016em;margin:0;text-wrap:balance}
+h3{font-size:1.125rem;line-height:1.3;font-weight:660;margin:2.2em 0 .5em}
+p{margin:0 0 1em}p:last-child{margin-bottom:0}
+a{color:var(--olcum);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--olcum);outline-offset:3px}
+small{font-size:.8em;color:var(--ikincil);font-weight:400}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bolum{padding-block:clamp(64px,9vw,128px) 0}
+.iki>h2{margin-bottom:.7em}
+.metin{max-width:39rem}
+.buyuk{font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.5}
+@media(min-width:900px){.iki{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,6vw,88px)}.iki>h2{margin:0}}
+
+/* petrol alanlar */
+.alan{background:var(--alan);color:#fff}
+.alan :focus-visible{outline-color:#fff}
+header.alan{padding-block:clamp(36px,5.2vw,68px) clamp(36px,4.6vw,60px)}
+.giris{max-width:43rem;margin:1.1em 0 0;font-size:clamp(1.08rem,1.6vw,1.3rem);line-height:1.5;color:#e3eef2}
+.cetvel{margin:clamp(26px,3.6vw,46px) 0 0}
+.tahta{container-type:inline-size}
+.alti{--k:calc(100cqw/12);width:calc(var(--k)*12)}
+@supports not (width:1cqw){.alti{--k:calc(min(100vw - 36px,1120px)/12)}}
+@supports(width:round(down,1px,1px)){.alti{--k:round(down,calc(100cqw/12),1px)}}
+.serit{position:relative;height:var(--k);background:conic-gradient(var(--a1) 25%,var(--a2) 0 50%,var(--a1) 0 75%,var(--a2) 0) 0 calc(var(--k)*-1*var(--i))/calc(var(--k)*2) calc(var(--k)*2)}
+.serit i{position:absolute;top:0;bottom:0}
+.kd{left:0;width:calc(var(--k)*(var(--b) - .5));background:conic-gradient(var(--k1) 25%,var(--k2) 0 50%,var(--k1) 0 75%,var(--k2) 0) 0 calc(var(--k)*-1*var(--i))/calc(var(--k)*2) calc(var(--k)*2)}
+.ke{left:calc(var(--k)*(var(--b) - .5));width:calc(var(--k)*(var(--v) - var(--b)));background:conic-gradient(var(--e1) 25%,var(--e2) 0 50%,var(--e1) 0 75%,var(--e2) 0) calc(var(--k)*(.5 - var(--b))) calc(var(--k)*-1*var(--i))/calc(var(--k)*2) calc(var(--k)*2)}
+.serit p{position:absolute;left:calc(var(--k)*.17);top:0;bottom:0;margin:0;display:flex;flex-direction:column;justify-content:center;font-family:Archivo,sans-serif;line-height:1}
+.serit p span{font-size:clamp(.8rem,1.35vw,1.06rem);font-weight:500}
+.serit b{font-size:clamp(1.3rem,3.7vw,2.9rem);font-weight:640;letter-spacing:-.02em;margin-top:.14em}
+.serit em{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:500 clamp(.8rem,1.25vw,1rem)/1.3 Archivo,sans-serif;color:var(--alanyazi)}
+.sP p{left:calc(var(--k)*1.18);flex-direction:row;align-items:center;justify-content:flex-start;gap:.45em}.sP b{margin:0}
+.sP em{left:calc(var(--k)*3.18)}.sB em{left:calc(var(--k)*4.18)}
+.tas{position:absolute;bottom:calc(var(--k)*.05);height:calc(var(--k)*.88);width:calc(var(--k)*.4889);transform:translateX(-50%);overflow:visible}
+.dolu{left:calc(var(--k)*(var(--v) - .5));fill:#fff}.ince{color:var(--alan)}
+.hayalet{left:calc(var(--k)*(var(--b) - .5));fill:none;stroke:#fff;stroke-width:1.4px}.hayalet use{vector-effect:non-scaling-stroke}
+symbol path{vector-effect:non-scaling-stroke}
+.no{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font:500 clamp(.75rem,1.1vw,.95rem)/1 Archivo,sans-serif;color:var(--alanyazi);padding-top:.7em}
+.anahtar{display:flex;flex-wrap:wrap;gap:.4em 1.8em;margin-top:1.3em;font-size:1rem;line-height:1.4;color:#e3eef2}
+.anahtar span{display:inline-flex;align-items:center;gap:.5em}
+.anahtar svg{height:26px;width:15px;overflow:visible}
+.akil{margin:clamp(28px,3.4vw,44px) 0 0;font:560 clamp(1.25rem,2.5vw,1.9rem)/1.3 Archivo,sans-serif;letter-spacing:-.01em}.akil span{display:block;font-weight:500;color:var(--alanyazi)}
+@media(max-width:760px){.serit{height:calc(var(--k)*2);background-position:0 var(--k)}.kd{background-position:0 var(--k)}.ke{background-position:calc(var(--k)*(.5 - var(--b))) var(--k)}
+.tas{height:calc(var(--k)*1.36);width:calc(var(--k)*.7556);bottom:calc(var(--k)*.2)}.sP p{left:calc(var(--k)*1.4)}.sP em{left:calc(var(--k)*4.4)}.sB em{left:calc(var(--k)*4.6)}.ince{display:none}}
+@media(prefers-reduced-motion:no-preference){.dolu{animation:kay 1.25s cubic-bezier(.22,.8,.24,1) calc(.45s + var(--i)*.11s) both}.ke{transform-origin:0 0;animation:uza 1.25s cubic-bezier(.22,.8,.24,1) calc(.45s + var(--i)*.11s) both}}
+@keyframes kay{from{transform:translateX(calc(-50% - var(--k)*(var(--v) - var(--b))))}}
+@keyframes uza{from{transform:scaleX(0)}}
+
+/* yollar */
+.alt h3{font-size:1.375rem;margin:clamp(44px,5vw,72px) 0 .6em}.alt .yollar{margin-top:1.1em}
+.denge{display:block;width:100%;max-width:430px;margin-top:2em;overflow:visible}.dl{fill:var(--olcum)}.bs{fill:none;stroke:var(--olcum);stroke-width:1.4px}.es{stroke:var(--murekkep);stroke-width:5;fill:none}
+.yollar{margin:1.4em 0 0;border-top:1px solid var(--cizgi)}
+.yollar>div{padding:1.15em 0;border-bottom:1px solid var(--cizgi)}
+.yollar dt{font-weight:660;font-size:1.125rem;line-height:1.3;display:flex;justify-content:space-between;gap:1em;align-items:baseline}
+.yollar dt span{font-weight:500;font-size:1rem;color:var(--ikincil);white-space:nowrap}
+.yollar dd{margin:.35em 0 0}
+
+/* terazi */
+.terazi{margin-top:clamp(72px,10vw,140px);padding-block:clamp(52px,7vw,96px)}
+.terazi .metin{color:#e3eef2}
+.ust{display:flex;flex-wrap:wrap;gap:1.2em 3em;margin-top:2.2em;align-items:flex-start}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.ust>div>p{padding:0;margin:0 0 .3em;font:500 1rem/1.4 Archivo,sans-serif;color:var(--alanyazi)}
+.evre div{display:flex;gap:1.5em}
+.evre label{position:relative;display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:560;font-size:1.0625rem}
+.evre input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.evre label span{border-bottom:2px solid transparent;padding-bottom:3px}
+.evre label:hover span{border-color:#6f9fb1}
+.evre input:checked+span{border-color:#fff}
+.evre input:focus-visible+span{outline:2px solid #fff;outline-offset:5px}
+.hazir div{display:flex;flex-wrap:wrap;gap:0 1.5em}
+.hazir button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:flex;align-items:center;font:500 1.0625rem/1.3 Archivo,sans-serif;text-decoration:underline;text-decoration-color:#5d90a4;text-underline-offset:.3em;text-decoration-thickness:1px}
+.hazir button:hover{text-decoration-color:#fff}
+.hazir button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#tzs{display:block;width:100%;margin-top:.6em;fill:#fff;overflow:visible}
+#tzs .kir{transition:transform .7s cubic-bezier(.3,1.45,.5,1)}
+#tzs text{font:500 14px Archivo,sans-serif;fill:var(--alanyazi)}
+.skor{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;font-family:Archivo,sans-serif;margin-top:.5em}
+.skor p{margin:0}.skor b{display:block;font-size:clamp(2.7rem,6.4vw,4.6rem);line-height:1;font-weight:660;letter-spacing:-.03em}
+.skor span{font-size:1rem;line-height:1.35;color:var(--alanyazi)}
+.skor .or span{display:block;color:#fff}.skor .or span:first-child{color:var(--alanyazi);margin-bottom:.35em}
+.gbm{display:flex;gap:2px;height:12px;margin:1.5em 0 .55em}
+.gbm i{min-width:0;transition:flex-grow .5s}
+.gbm i:nth-child(1){background:#fff}.gbm i:nth-child(2){background:#5b95ac}.gbm i:nth-child(3){background:#062b3a;box-shadow:inset 0 0 0 1px #7fb0c3}
+.gbmy{display:flex;justify-content:space-between;gap:1em;font:500 1rem/1.35 Archivo,sans-serif}
+.gbmy span:nth-child(2){text-align:center}.gbmy span:nth-child(3){text-align:right}
+.oyn{min-height:3.2em;margin-top:1.1em;max-width:46rem;color:#e3eef2}
+.kefe{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,6vw,80px);margin-top:1.2em;justify-items:center}.kefe>div{width:100%;max-width:340px}
+.kefe h3{margin:0 0 .3em;font-size:1.0625rem}
+.say{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;border-top:1px solid #2a6379;font-family:Archivo,sans-serif;font-size:1.0625rem}
+.say button{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:46px;text-align:center;font:500 1.5rem/46px Archivo,sans-serif}
+.say button:hover{background:#14566f}.say button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.say button:disabled{color:#47788b;cursor:default;background:none}
+.say span{display:flex;align-items:center;justify-content:center;gap:.55em}.say svg{height:28px;width:15px;fill:#fff}.say b{font-weight:660;min-width:.7em;text-align:left}
+.say.yok svg,.say.yok span span{opacity:.62}
+.not{margin-top:1.8em;font-size:1rem;line-height:1.5;color:var(--alanyazi);max-width:46rem}
+@media(max-width:560px){.say span span{display:none}.ust{gap:.9em 3em}}
+
+/* şekiller */
+figure{margin:clamp(30px,4vw,52px) 0 0}
+figcaption{margin-top:1.3em;font-size:1rem;line-height:1.5;color:var(--ikincil);max-width:46rem}
+.acik{display:flex;flex-wrap:wrap;gap:.35em 1.9em;font:500 1rem/1.4 Archivo,sans-serif;margin:0 0 1.4em;color:var(--murekkep)}
+.acik span{display:inline-flex;align-items:center;gap:.6em}
+.acik i{flex:none}
+.iC{width:26px;height:12px;background:var(--olcum)}
+.iH{width:13px;height:13px;border:2.5px solid var(--gozlem);border-radius:50%;background:var(--zemin)}
+.iN{width:13px;height:13px;border-radius:50%;background:var(--olcum)}
+.iK{width:0;height:18px;border-left:2px dashed var(--kitap)}
+svg text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.tik{font-size:13px;fill:var(--ikincil)}.dg{font-size:15.5px;font-weight:600;fill:var(--murekkep)}.pb{font-size:18px;font-weight:640;fill:var(--murekkep)}.et{font-size:15.5px;font-weight:500;fill:var(--murekkep)}.sy{font-weight:680}
+.kil{stroke:var(--cizgi);fill:none}.tab,.cen{stroke:var(--kitap);fill:none}.kit{stroke:var(--kitap);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.cz{stroke:var(--olcum);stroke-width:2.6;fill:none;stroke-linejoin:round;stroke-linecap:round}.inc{stroke:var(--olcum);stroke-width:1.1;opacity:.45;fill:none}
+.nk{fill:var(--olcum)}.hat{stroke:var(--olcum);stroke-width:1.6}
+.izl .cz{stroke:var(--gozlem)}.izl .nk{fill:var(--zemin);stroke:var(--gozlem);stroke-width:2.4}
+.ik{fill:var(--murekkep)}.yak{fill:transparent}.yak:hover{fill:var(--murekkep);fill-opacity:.055}
+.takas,.ikiyol{list-style:none;margin:0;padding:0}
+.eksen,.takas li{display:grid;grid-template-columns:19.5rem 7.2rem minmax(0,1fr);align-items:center}
+.eksen{height:26px;font:500 1rem/1 Archivo,sans-serif;color:var(--ikincil)}.eksen .yol{grid-column:3;align-self:start}.eksen .yol span{position:absolute;transform:translateX(-50%)}
+.yol{position:relative;margin-right:112px;height:100%}
+.takas li{height:50px;border-top:1px solid var(--cizgi);font:400 1.0625rem/1.3 Archivo,sans-serif}
+.takas li:last-child{border-bottom:1px solid var(--cizgi)}
+.takas .yol{background:linear-gradient(var(--cizgi),var(--cizgi)) 56.14% 0/1px 100% no-repeat,linear-gradient(var(--cizgi),var(--cizgi)) 100% 0/1px 100% no-repeat}
+.takas .yol::before{content:"";position:absolute;left:12.28%;top:0;bottom:0;border-left:2px dashed var(--kitap);margin-left:-1px}
+.soz b{font-weight:660}
+.az,.uc{display:flex;align-items:center;gap:2px}.az{justify-content:flex-end;padding-right:10px}.t{height:27px;width:13px;fill:var(--murekkep)}.az .t{fill:var(--kitap)}
+.cub{position:absolute;left:12.28%;top:14px;bottom:14px;background:var(--olcum)}
+.hal{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2.6px solid var(--gozlem);border-radius:50%;background:var(--zemin)}
+.uc{position:absolute;top:0;bottom:0;padding-left:10px;white-space:nowrap}.uc b{font-weight:660;font-size:1.1875rem;margin-left:7px}
+@media(max-width:900px){.eksen,.takas li{grid-template-columns:4.6rem minmax(0,1fr)}.eksen .yol{grid-column:2}.takas li{height:auto;grid-template-rows:auto 34px;padding-top:9px}.soz{grid-column:1/-1}.yol{margin-right:78px}.cub{top:9px;bottom:9px}.t{height:22px;width:11px}.az{padding-right:7px}.uc{padding-left:7px}.uc b{margin-left:5px;font-size:1.0625rem}}
+.kutular{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:26px clamp(18px,3vw,44px)}
+.pn{display:block;width:100%;max-width:230px;overflow:visible}
+.ikiyol li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);align-items:center;border-top:1px solid var(--cizgi);font-family:Archivo,sans-serif}
+.ikiyol li:last-child{border-bottom:1px solid var(--cizgi)}
+.ikiyol .ad{display:flex;align-items:center;gap:.6em;font-weight:640;font-size:1.0625rem}.ikiyol .t{height:32px;width:15px}
+.ray{position:relative;height:74px;margin-right:34px;background:repeating-linear-gradient(90deg,var(--cizgi) 0 1px,transparent 1px calc(100%/12))}
+.kt{position:absolute;top:12px;bottom:12px;border-left:2px dashed var(--kitap);margin-left:-1px}
+.ara{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:var(--olcum);opacity:.45}
+.top{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--olcum)}
+.sl,.sg{position:absolute;top:50%;transform:translateY(-50%);font-size:1.0625rem;line-height:1;background:var(--zemin);padding:3px 2px}.sl{margin-right:11px}.sg{margin-left:11px;font-weight:660}
+.olcek{display:grid;grid-template-columns:8.5rem minmax(0,1fr);font:500 1rem/1 Archivo,sans-serif;color:var(--ikincil);margin-top:.6em}
+.olcek div{position:relative;height:1em;margin-right:34px}.olcek span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:560px){.ikiyol li,.olcek{grid-template-columns:4.7rem minmax(0,1fr)}.ray,.olcek div{margin-right:42px}.ikiyol .ad{gap:.4em}}
+.gr{width:100%;height:auto;overflow:visible}.gr.dr{display:none}.gr.gn{display:block}
+@media(max-width:560px){.gr.gn{display:none}.gr.dr{display:block}}
+.yan{display:grid;gap:clamp(48px,6vw,80px) clamp(40px,6vw,88px)}
+@media(min-width:900px){.yan{grid-template-columns:1fr 1fr}}
+.yan h3{font-size:1.375rem;margin:0 0 .5em}.yan h2{margin-bottom:.8em}
+@media(min-width:900px){.yan.orta{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.yan.genis{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.yan.genis>figure{margin-top:.4em}}
+.kutular.iki2{grid-template-columns:1fr 1fr}.ara-b{font-size:1.5rem;margin:clamp(52px,6vw,84px) 0 1em}
+.yan figure{margin-top:1.8em}
+@media(min-width:900px){.yan.hiza{grid-template-rows:auto auto;row-gap:0}.yan.hiza>div{display:grid;grid-row:span 2;grid-template-rows:subgrid}}
+.tahtalar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px clamp(24px,4vw,56px)}
+.tahtalar figure{margin:0}.mt{display:block;width:100%;max-width:420px}
+.ka{fill:var(--kare1)}.kk{fill:var(--kare2)}.cer{fill:none;stroke:var(--kitap)}
+.bz{fill:var(--beyaz);stroke:var(--siyah);stroke-width:1.1px}.sh{fill:var(--siyah);stroke:var(--siyah);stroke-width:.4px}
+.bosk{fill:var(--olcum);fill-opacity:.28;stroke:var(--olcum);stroke-width:2.5}.gol{fill:none;stroke:var(--siyah);stroke-width:1px;stroke-dasharray:2.5 2}
+.adim{margin:0;padding:0;list-style:none;counter-reset:a}
+.adim li{counter-increment:a;padding-left:2.1em;position:relative;margin-bottom:1em}
+.adim li::before{content:counter(a);position:absolute;left:0;top:.02em;font:660 1.125rem/1.6 Archivo,sans-serif;color:var(--olcum)}
+.liste{margin:0;padding:0;list-style:none}.liste li{padding:.95em 0;border-top:1px solid var(--cizgi)}.liste li:last-child{border-bottom:1px solid var(--cizgi)}
+@media(min-width:900px){.liste.cift{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,88px)}.liste.cift li:nth-last-child(2){border-bottom:1px solid var(--cizgi)}}
+.liste b{font-family:Archivo,sans-serif;font-weight:660}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* tablolar */
+details{margin-top:1.4em}
+summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:560;font-size:1rem;color:var(--olcum);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.kaydir{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.35;font-variant-numeric:tabular-nums lining-nums}
+th,td{padding:.6em .5em;border-bottom:1px solid var(--cizgi);text-align:right;vertical-align:baseline}
+th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+thead th{font-weight:560;color:var(--ikincil);border-bottom-color:var(--kitap);vertical-align:bottom}tbody th{font-weight:500}
+td small{white-space:nowrap}
+.kars{max-width:54rem}.kars tbody th small{display:block;font-size:.9rem;line-height:1.35;margin-top:.15em}
+.kars .biz th,.kars .biz td{font-weight:680;border-bottom-color:var(--olcum);border-top:2px solid var(--olcum)}
+@media(max-width:560px){table{font-size:.94rem}th,td{padding:.55em .28em}td small{display:block}.kars .nas{display:block}}
+.ip{position:absolute;z-index:9;pointer-events:none;background:var(--murekkep);color:var(--zemin);font:500 .94rem/1.45 Archivo,sans-serif;padding:.55em .8em;white-space:pre-line;max-width:310px;font-variant-numeric:tabular-nums}
+.ip::first-line{font-weight:680}
+footer{margin-top:clamp(80px,10vw,140px);padding-block:clamp(40px,5vw,64px);border-top:1px solid var(--cizgi);font-size:1rem;line-height:1.55;color:var(--ikincil)}
+footer p{max-width:46rem}
+.claude{color:var(--murekkep);text-decoration:underline;text-decoration-color:#d97757;text-decoration-thickness:3px;text-underline-offset:.22em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="tP" viewBox="0 0 100 180"><path d="M50 176L82.5 176C83.5 176 84 175.4 84 174.2L84 168C84 165.5 82.4 164 80 163.6C79 159 75 156 72 152C65 144 60.5 132 59.5 118L67.5 115.5C69.3 114.8 69.3 110.8 67.5 110L61.5 108.6C67 105.5 70 100 70 93.5C70 82 61 73.5 50 73.5C39 73.5 30 82 30 93.5C30 100 33 105.5 38.5 108.6L32.5 110C30.7 110.8 30.7 114.8 32.5 115.5L40.5 118C39.5 132 35 144 28 152C25 156 21 159 20 163.6C17.6 164 16 165.5 16 168L16 174.2C16 175.4 16.5 176 17.5 176L50 176Z"/></symbol><symbol id="iP" viewBox="0 0 100 180"><path d="M21 163.6H79M40.5 115.6H59.5M38.5 109.1H61.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="tN" viewBox="0 0 100 180"><path d="M13.5 176H86.5C87.5 176 88 175.4 88 174.2V168C88 165.5 86.4 164 84 163.6C82 160 80.5 157 80.5 152C81 138 88 126 87 102C86 76 72 58 52 51.5C49.5 47.5 46 43 41 39C39.4 43 38.4 47 38 52C31 56 26.5 62 24.5 70C21 78 14.5 86 10.5 93.5C7.6 99 8.4 104.4 12.6 107.6C16.4 110.4 20.4 110 23.6 107C28 103.4 34 101.4 40.5 100.6C45 100 48.6 98 51.4 95C50 110 40 118 31 129C25 136.5 21.5 145 20.5 152C20 157 18 160 16 163.6C13.6 164 12 165.5 12 168V174.2C12 175.4 12.5 176 13.5 176Z"/></symbol><symbol id="iN" viewBox="0 0 100 180"><path d="M17 163.6H83M20.8 152H80.2M76 146C79 128 80 114 77.5 99C74.5 80 64 68 50 62M13.6 101C16.4 102.4 18.6 102 20.6 100.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M32.4 73a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" fill="currentColor"/></symbol><symbol id="tB" viewBox="0 0 100 180"><path d="M50 176L85.5 176C86.5 176 87 175.4 87 174.2L87 168C87 165.5 85.4 164 83 163.6C82 159 78 156 75 151C65.5 140 60.5 122 59.2 99L69 96C71 95 71 91.4 69 90.4L62 88.6C62 86.6 62 86 61.5 84.5C68.5 80 71.5 74 71.5 67C71.5 56 63 46 55 37.5C56.8 36 57.6 34.2 57.6 32C57.6 27.6 54.2 24.4 50 24.4C45.8 24.4 42.4 27.6 42.4 32C42.4 34.2 43.2 36 45 37.5C37 46 28.5 56 28.5 67C28.5 74 31.5 80 38.5 84.5C38 86 38 86.6 38 88.6L31 90.4C29 91.4 29 95 31 96L40.8 99C39.5 122 34.5 140 25 151C22 156 18 159 17 163.6C14.6 164 13 165.5 13 168L13 174.2C13 175.4 13.5 176 14.5 176L50 176Z"/></symbol><symbol id="iB" viewBox="0 0 100 180"><path d="M18 163.6H82M40.8 96.2H59.2M38 89.4H62M38.5 84.5H61.5M54 73L65.5 53.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="tR" viewBox="0 0 100 180"><path d="M50 176L86.5 176C87.5 176 88 175.4 88 174.2L88 168C88 165.5 86.4 164 84 163.6C83 159 80 157 78.5 152C73 138 70.5 120 70 98L76.5 94C78.4 92.8 78.4 89.4 76.5 88.4L75 87.6L80 80L80 59L67 59L67 67.5L57 67.5L57 59L50 59L43 59L43 67.5L33 67.5L33 59L20 59L20 80L25 87.6L23.5 88.4C21.6 89.4 21.6 92.8 23.5 94L30 98C29.5 120 27 138 21.5 152C20 157 17 159 16 163.6C13.6 164 12 165.5 12 168L12 174.2C12 175.4 12.5 176 13.5 176L50 176Z"/></symbol><symbol id="iR" viewBox="0 0 100 180"><path d="M17 163.6H83M22.5 151.5H77.5M30 96H70M25 87.6H75" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="tQ" viewBox="0 0 100 180"><path d="M50 176L89.5 176C90.5 176 91 175.4 91 174.2L91 168C91 165.5 89.4 164 87 163.6C86 159 81 156 78 150.5C67 138 61.5 114 60 78L70.5 75C72.6 74 72.6 70.2 70.5 69.2L63 67.2C63 65 62.6 63.6 62 62C68.5 52 74 40 78.5 23.5L68.2 34.5L64.4 17.5L56.6 32.6L53.6 18.8C56.4 17.4 58 15 58 12.2C58 7.6 54.4 4.4 50 4.4C45.6 4.4 42 7.6 42 12.2C42 15 43.6 17.4 46.4 18.8L43.4 32.6L35.6 17.5L31.8 34.5L21.5 23.5C26 40 31.5 52 38 62C37.4 63.6 37 65 37 67.2L29.5 69.2C27.4 70.2 27.4 74 29.5 75L40 78C38.5 114 33 138 22 150.5C19 156 14 159 13 163.6C10.6 164 9 165.5 9 168L9 174.2C9 175.4 9.5 176 10.5 176L50 176Z"/></symbol><symbol id="iQ" viewBox="0 0 100 180"><path d="M14 163.6H86M40 75.2H60M37 68.2H63M38 62H62" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="tK" viewBox="0 0 100 180"><path d="M50 176L90.5 176C91.5 176 92 175.4 92 174.2L92 168C92 165.5 90.4 164 88 163.6C87 159 82 156 79 150.5C67.5 138 62.5 114 61 78L71 75C73 74 73 70.2 71 69.2L63.5 67.2C63.5 65 63 63.6 62.6 62C68 52 72.5 42 75 30C70 25 62 22.4 54 21.8L54 16L61 16L61 9L54 9L54 1L50 1L46 1L46 9L39 9L39 16L46 16L46 21.8C38 22.4 30 25 25 30C27.5 42 32 52 37.4 62C37 63.6 36.5 65 36.5 67.2L29 69.2C27 70.2 27 74 29 75L39 78C37.5 114 32.5 138 21 150.5C18 156 13 159 12 163.6C9.6 164 8 165.5 8 168L8 174.2C8 175.4 8.5 176 9.5 176L50 176Z"/></symbol><symbol id="iK" viewBox="0 0 100 180"><path d="M13 163.6H87M39 75.2H61M36.5 68.2H63.5M37.4 62H62.6M45 22H55" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol></defs></svg>
+
+<header class="alan"><div class="kap">
+<h1>Vezir dokuz değil, <span>on bir buçuk</span> <span>piyon eder</span></h1>
+<p class="giris">Satranç kitapları her taşa bir değer biçer: piyon 1, at 3, fil 3, kale 5, vezir 9. Bu değerleri ölçmek için 420 binden fazla oyun oynattık. Güçlü oyunda taşların hepsi kitaptaki yerinden sağa kaydı.</p>
+<figure class="cetvel">
+<div class="tahta"><div class="alti"><div class="serit sP" style="--b:1;--v:1.000;--i:0"><i class="kd"></i><p><span>Piyon</span> <b>1</b></p><em>ölçü birimi</em><svg class="tas dolu" viewBox="0 0 100 180" aria-hidden="true"><use href="#tP"/><use href="#iP" class="ince"/></svg></div><div class="serit sN" style="--b:3;--v:3.677;--i:1"><i class="kd"></i><i class="ke"></i><p><span>At</span> <b>3,68</b><span class="gizli"> piyon, kitapta 3</span></p><svg class="tas hayalet" viewBox="0 0 100 180" aria-hidden="true"><use href="#tN"/></svg><svg class="tas dolu" viewBox="0 0 100 180" aria-hidden="true"><use href="#tN"/><use href="#iN" class="ince"/></svg></div><div class="serit sB" style="--b:3;--v:3.854;--i:2"><i class="kd"></i><i class="ke"></i><p><span>Fil</span> <b>3,85</b><span class="gizli"> piyon, kitapta 3</span></p><em>iki fil birlikte ayrıca 0,43</em><svg class="tas hayalet" viewBox="0 0 100 180" aria-hidden="true"><use href="#tB"/></svg><svg class="tas dolu" viewBox="0 0 100 180" aria-hidden="true"><use href="#tB"/><use href="#iB" class="ince"/></svg></div><div class="serit sR" style="--b:5;--v:5.584;--i:3"><i class="kd"></i><i class="ke"></i><p><span>Kale</span> <b>5,58</b><span class="gizli"> piyon, kitapta 5</span></p><svg class="tas hayalet" viewBox="0 0 100 180" aria-hidden="true"><use href="#tR"/></svg><svg class="tas dolu" viewBox="0 0 100 180" aria-hidden="true"><use href="#tR"/><use href="#iR" class="ince"/></svg></div><div class="serit sQ" style="--b:9;--v:11.447;--i:4"><i class="kd"></i><i class="ke"></i><p><span>Vezir</span> <b>11,45</b><span class="gizli"> piyon, kitapta 9</span></p><svg class="tas hayalet" viewBox="0 0 100 180" aria-hidden="true"><use href="#tQ"/></svg><svg class="tas dolu" viewBox="0 0 100 180" aria-hidden="true"><use href="#tQ"/><use href="#iQ" class="ince"/></svg></div><div class="no" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div></div>
+<div class="anahtar a"><span>Her kare bir piyon.</span><span><svg viewBox="0 0 100 180" fill="none" stroke="#fff" stroke-width="1.3px" aria-hidden="true"><use href="#tN"/></svg>kitaptaki yeri</span><span><svg viewBox="0 0 100 180" fill="#fff" aria-hidden="true"><use href="#tN"/></svg>ölçtüğümüz yer</span></div>
+</figure>
+<p class="akil">Akılda tutmak için: at ve fil&nbsp;3¾, kale&nbsp;5½, vezir&nbsp;11½. <span>İki fil birlikteyse yarım piyon daha.</span></p>
+</div></header>
+
+<main>
+<section class="kap bolum iki">
+<h2>Amacımız</h2>
+<div class="metin">
+<p class="buyuk">Satranç öğrenen herkes aynı değerleri ezberler. Biz bu sayıları kaynaklardan derlemek yerine kendimiz ölçmek istedik. Sorumuz şuydu: Piyonu 1 sayarsak öteki taşların gerçek değeri nedir? Yanıtı başka tablolarda değil, bağımsız ölçüm ve simülasyonda aradık.</p>
+</div>
+<div class="alt"><h3>Gerçek değer ne demek?</h3>
+<p>Bir atın kaç ettiği üstünde yazmaz. Ölçülebilecek olan şudur: Taraflardan birinin atını alırsak, şansları yeniden eşitlemek için öteki taraftan kaç piyon almak gerekir? Güçlü oyunda yanıt 3,7 çıktı; demek ki at 3,7 piyon ediyor.</p>
+<svg class="denge" viewBox="0 0 486 140" role="img" aria-label="Bir at, 3,68 piyona denk"><use href="#tN" x="20.3" y="-18.7" width="83.3" height="150.0" class="dl"/><path class="es" d="M138 74h26M138 88h26"/><use href="#tP" x="186.4" y="2.8" width="71.1" height="128.0" class="bs"/><g><use href="#tP" x="186.4" y="2.8" width="71.1" height="128.0" class="dl"/></g><use href="#tP" x="260.4" y="2.8" width="71.1" height="128.0" class="bs"/><g><use href="#tP" x="260.4" y="2.8" width="71.1" height="128.0" class="dl"/></g><use href="#tP" x="334.4" y="2.8" width="71.1" height="128.0" class="bs"/><g><use href="#tP" x="334.4" y="2.8" width="71.1" height="128.0" class="dl"/></g><clipPath id="kp3"><rect x="419.9" y="0" width="32.7" height="140"/></clipPath><use href="#tP" x="408.4" y="2.8" width="71.1" height="128.0" class="bs"/><g clip-path="url(#kp3)"><use href="#tP" x="408.4" y="2.8" width="71.1" height="128.0" class="dl"/></g></svg></div>
+<div class="alt"><h3>Üç ayrı yoldan ölçtük</h3>
+<dl class="yollar">
+<div><dt>Taş eksilterek deneme <span>57.840 oyun</span></dt><dd>Dengeli bir konum aldık, iki taraftan kurayla farklı taşlar eksilttik ve oyunu en güçlü satranç programlarından Stockfish 18’e oynattık. Programa taşların değerini sormadık, yalnız oyunun nasıl bittiğine baktık. Sayfanın başındaki değerler buradan geliyor.</dd></div>
+<div><dt>Kendi kendine öğrenen motor <span>210.000 oyun</span></dt><dd>Yalnız kuralları bilen bir program yazdık. Kendine karşı oynadı ve taşların değerini oyun sonuçlarından kendisi çıkardı.</dd></div>
+<div><dt>İnsan oyunları <span>5 milyon oyun</span></dt><dd>Lichess’te oynanmış oyunları taradık. Burada taşları biz eksiltmedik, oyuncuların kendi takaslarını izledik.</dd></div>
+</dl></div>
+</section>
+
+<section class="alan terazi"><div class="kap">
+<div class="iki"><h2>Takası terazide deneyin</h2>
+<div class="metin"><p>İki yana taş koyun. Başka her şeyde eşit, iki güçlü oyuncu düşünün; terazi, 100 oyunda daha çok puan alacak tarafa eğilir. Galibiyet 1, beraberlik yarım puandır. Kesikli çizgi, kitaptaki değerlerin beklediği eğimdir.</p></div></div>
+<div class="ust">
+<fieldset class="evre"><legend>Oyunun evresi</legend><div><label><input type="radio" name="evre" value="acilis" checked><span>Açılış</span></label><label><input type="radio" name="evre" value="orta"><span>Orta oyun</span></label><label><input type="radio" name="evre" value="son"><span>Oyun sonu</span></label></div></fieldset>
+<div class="hazir"><p>Örnekler</p><div><button type="button" data-i="4">At ve fil ↔ kale ve piyon</button><button type="button" data-i="8">Vezir ve piyon ↔ iki kale</button><button type="button" data-i="2">Fil ↔ üç piyon</button><button type="button" data-i="10">Vezir ↔ iki at ve fil</button><button type="button" data-i="5">Kale ↔ at ve iki piyon</button></div></div>
+</div>
+<svg id="tzs" aria-hidden="true"></svg>
+<div class="skor" role="status"><p><b id="pl">–</b><span>sol taraf</span></p><p class="or"><span>100 oyunda alınan puan</span><span id="fo"></span><span id="fk"></span></p><p><b id="pr">–</b><span>sağ taraf</span></p></div>
+<div class="gbm" id="gb" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="gbmy"><span id="g1"></span><span id="g2"></span><span id="g3"></span></p>
+<p class="oyn" id="oy"></p>
+<div class="kefe" id="kf"></div>
+<noscript><p>Terazinin çalışması için tarayıcınızda JavaScript açık olmalı. Sonuçlar aşağıdaki grafiklerde de var.</p></noscript>
+<p class="not">Hesap, hamle başına 4.000 konum inceleyen Stockfish 18 içindir (motorların kendi ölçeğinde yaklaşık 2900 Elo). İki tarafın da oyuna fil çiftiyle başladığı varsayılır.</p>
+</div></section>
+
+<section class="kap bolum">
+<div class="iki"><h2>Kitabın eşit dediği takaslar eşit çıkmadı</h2>
+<div class="metin"><p>Kitaba göre at ve fil, kale ve bir piyona denktir: 3 + 3 = 5 + 1. Bu türden on iki takası, değerleri hesaplarken kullanmadığımız 8.600 yeni oyunda sınadık. Kitap haklı olsaydı hepsi 50 puanda biterdi.</p>
+<p>Kitabın tahmini ortalama 21&nbsp;puan şaştı, bizim ölçtüğümüz değerlerinki 4&nbsp;puan.</p></div></div>
+<figure>
+<div class="acik"><span><i class="iC"></i>Stockfish’te kazançlı tarafın puanı</span><span><i class="iH"></i>aynı taş farkıyla insanlar</span><span><i class="iK"></i>kitabın beklentisi</span></div>
+<div class="eksen" aria-hidden="true"><span class="yol"><span style="left:12.28%">50</span><span style="left:56.14%">75</span><span style="left:100%">100</span></span></div><ol class="takas"><li data-m="Vezir, kale ve dört piyona karşı
+Stockfish: 92 puan ±0,8 (784 oyun)
+İnsanlar: 61 puan ±2,8 (286 kez)"><span class="soz"><b>Vezir</b>, kale ve dört piyona karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:72.95%"></i><i class="hal" style="left:31.91%"></i><span class="uc" style="left:85.23%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tQ" width="100" height="180"/></svg><b>92</b></span></span></li><li data-m="Vezir ve piyon, iki kaleye karşı
+Stockfish: 90 puan ±0,9 (764 oyun)
+İnsanlar: 58 puan ±0,9 (2.503 kez)"><span class="soz"><b>Vezir ve piyon</b>, iki kaleye karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:69.92%"></i><i class="hal" style="left:27.00%"></i><span class="uc" style="left:82.20%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tQ" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><b>90</b></span></span></li><li data-m="At ve fil, kale ve piyona karşı
+Stockfish: 84 puan ±1,0 (758 oyun)
+İnsanlar: 54 puan ±0,4 (18.911 kez)"><span class="soz"><b>At ve fil</b>, kale ve piyona karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:60.52%"></i><i class="hal" style="left:19.66%"></i><span class="uc" style="left:72.80%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><b>84</b></span></span></li><li data-m="Fil, üç piyona karşı
+Stockfish: 80 puan ±1,1 (718 oyun)
+İnsanlar: 53 puan ±0,4 (17.716 kez)"><span class="soz"><b>Fil</b>, üç piyona karşı</span><span class="az"><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:52.41%"></i><i class="hal" style="left:17.49%"></i><span class="uc" style="left:64.69%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><b>80</b></span></span></li><li data-m="İki at ve fil, vezire karşı
+Stockfish: 78 puan ±1,5 (532 oyun)
+İnsanlar: 44 puan ±3,2 (232 kez)
+Stockfish’te yalnız açılış"><span class="soz"><b>İki at ve fil</b>, vezire karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tQ" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:49.14%"></i><i class="hal" style="left:1.32%"></i><span class="uc" style="left:61.42%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><b>78</b></span></span></li><li data-m="Fil ve iki piyon, kaleye karşı
+Stockfish: 72 puan ±1,2 (782 oyun)
+İnsanlar: 52 puan ±0,4 (14.471 kez)"><span class="soz"><b>Fil ve iki piyon</b>, kaleye karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:38.03%"></i><i class="hal" style="left:15.45%"></i><span class="uc" style="left:50.31%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><b>72</b></span></span></li><li data-m="İki fil, iki ata karşı
+Stockfish: 70 puan ±1,5 (474 oyun)
+İnsanlar: 53 puan ±0,2 (40.680 kez)
+Stockfish’te yalnız açılış"><span class="soz"><b>İki fil</b>, iki ata karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:35.35%"></i><i class="hal" style="left:17.49%"></i><span class="uc" style="left:47.63%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><b>70</b></span></span></li><li data-m="At, üç piyona karşı
+Stockfish: 69 puan ±1,4 (748 oyun)
+İnsanlar: 52 puan ±0,4 (16.752 kez)"><span class="soz"><b>At</b>, üç piyona karşı</span><span class="az"><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:32.84%"></i><i class="hal" style="left:15.61%"></i><span class="uc" style="left:45.12%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg><b>69</b></span></span></li><li data-m="At ve iki piyon, kaleye karşı
+Stockfish: 63 puan ±1,3 (708 oyun)
+İnsanlar: 50 puan ±0,4 (11.906 kez)"><span class="soz"><b>At ve iki piyon</b>, kaleye karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:22.43%"></i><i class="hal" style="left:11.84%"></i><span class="uc" style="left:34.71%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><b>63</b></span></span></li><li data-m="Fil, ata karşı
+Stockfish: 59 puan ±1,2 (828 oyun)
+İnsanlar: 51 puan ±0,1 (892.924 kez)"><span class="soz"><b>Fil</b>, ata karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:15.57%"></i><i class="hal" style="left:14.33%"></i><span class="uc" style="left:27.85%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><b>59</b></span></span></li><li data-m="Kale, beş piyona karşı
+Stockfish: 57 puan ±1,5 (732 oyun)
+İnsanlar: 51 puan ±2,8 (301 kez)"><span class="soz"><b>Kale</b>, beş piyona karşı</span><span class="az"><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:12.10%"></i><i class="hal" style="left:14.90%"></i><span class="uc" style="left:24.38%"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg><b>57</b></span></span></li><li data-m="Vezir, at, fil ve üç piyona karşı
+Stockfish: 55 puan ±1,5 (720 oyun)
+İnsanlar: 59 puan ±3,8 (156 kez)"><span class="soz"><b>Vezir</b>, at, fil ve üç piyona karşı</span><span class="az"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg><svg class="t" viewBox="8 60 84 118" aria-hidden="true"><use href="#tP" width="100" height="180"/></svg></span><span class="yol"><i class="cub" style="width:8.65%"></i><i class="hal" style="left:28.03%"></i><span class="uc" style="left:28.03%;margin-left:5px"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tQ" width="100" height="180"/></svg><b>55</b></span></span></li></ol>
+<figcaption>Kazançlı tarafın 100 oyunda aldığı puan. İnsanlarda farklar daha küçük. Orada taşları kura değil oyuncular eksiltiyor; bunun neden önemli olduğunu aşağıda anlattık. Vezir ile iki at ve bir fil karşılaşınca sıra tersine dönüyor: Stockfish’te üç taş, insanlarda vezir daha çok puan alıyor (insanlarda bu durum yalnız 232 kez görüldü).</figcaption>
+<details><summary>Sayıları göster</summary><div class="kaydir"><table><thead><tr><th>Takas</th><th>Stockfish</th><th>oyun</th><th>İnsanlar</th><th>kaç kez</th></tr></thead><tbody><tr><th>Vezir, kale ve dört piyona karşı</th><td>92 <small>±0,8</small></td><td>784</td><td>61 <small>±2,8</small></td><td>286</td></tr><tr><th>Vezir ve piyon, iki kaleye karşı</th><td>90 <small>±0,9</small></td><td>764</td><td>58 <small>±0,9</small></td><td>2.503</td></tr><tr><th>At ve fil, kale ve piyona karşı</th><td>84 <small>±1,0</small></td><td>758</td><td>54 <small>±0,4</small></td><td>18.911</td></tr><tr><th>Fil, üç piyona karşı</th><td>80 <small>±1,1</small></td><td>718</td><td>53 <small>±0,4</small></td><td>17.716</td></tr><tr><th>İki at ve fil, vezire karşı</th><td>78 <small>±1,5</small></td><td>532</td><td>44 <small>±3,2</small></td><td>232</td></tr><tr><th>Fil ve iki piyon, kaleye karşı</th><td>72 <small>±1,2</small></td><td>782</td><td>52 <small>±0,4</small></td><td>14.471</td></tr><tr><th>İki fil, iki ata karşı</th><td>70 <small>±1,5</small></td><td>474</td><td>53 <small>±0,2</small></td><td>40.680</td></tr><tr><th>At, üç piyona karşı</th><td>69 <small>±1,4</small></td><td>748</td><td>52 <small>±0,4</small></td><td>16.752</td></tr><tr><th>At ve iki piyon, kaleye karşı</th><td>63 <small>±1,3</small></td><td>708</td><td>50 <small>±0,4</small></td><td>11.906</td></tr><tr><th>Fil, ata karşı</th><td>59 <small>±1,2</small></td><td>828</td><td>51 <small>±0,1</small></td><td>892.924</td></tr><tr><th>Kale, beş piyona karşı</th><td>57 <small>±1,5</small></td><td>732</td><td>51 <small>±2,8</small></td><td>301</td></tr><tr><th>Vezir, at, fil ve üç piyona karşı</th><td>55 <small>±1,5</small></td><td>720</td><td>59 <small>±3,8</small></td><td>156</td></tr></tbody></table></div></details>
+</figure>
+</section>
+
+<section class="kap bolum">
+<div class="iki"><h2>Değer oyun ilerledikçe değişiyor</h2>
+<div class="metin"><p>At ve fil, tahta boşaldıkça ucuzluyor; oyun sonunda ikisi de 3,3 piyon dolayına iniyor. Kale tersine değer kazanıyor: açılışta 5,3, oyun sonunda 5,8 piyon. İki fili birlikte tutmanın karşılığı da 0,2 piyondan 0,8 piyona çıkıyor.</p></div></div>
+<figure>
+<div class="kutular"><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="At: açılış 3,82, orta 3,88, son 3,33"><use href="#tN" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">At</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><text class="tik" x="0" y="153">+1</text><text class="tik" x="0" y="115">+2</text><text class="tik" x="0" y="77">+3</text><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 3</text><path class="cz" d="M37.0 164.7L94.0 162.7L151.0 183.4"/><path class="hat" d="M37.0 167.0V162.5"/><circle class="nk" cx="37.0" cy="164.7" r="4.5"/><text class="dg" x="37.0" y="153.5" text-anchor="middle">3,82</text><text class="tik" x="37.0" y="232" text-anchor="middle">açılış</text><path class="hat" d="M94.0 165.1V160.2"/><circle class="nk" cx="94.0" cy="162.7" r="4.5"/><text class="dg" x="94.0" y="151.2" text-anchor="middle">3,88</text><text class="tik" x="94.0" y="232" text-anchor="middle">orta</text><path class="hat" d="M151.0 185.9V180.9"/><circle class="nk" cx="151.0" cy="183.4" r="4.5"/><text class="dg" x="151.0" y="171.9" text-anchor="middle">3,33</text><text class="tik" x="151.0" y="232" text-anchor="middle">son</text></svg><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="Fil: açılış 4,13, orta 4,04, son 3,39"><use href="#tB" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">Fil</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 3</text><path class="cz" d="M37.0 153.1L94.0 156.3L151.0 181.2"/><path class="hat" d="M37.0 158.2V148.0"/><circle class="nk" cx="37.0" cy="153.1" r="4.5"/><text class="dg" x="37.0" y="139.0" text-anchor="middle">4,13</text><text class="tik" x="37.0" y="232" text-anchor="middle">açılış</text><path class="hat" d="M94.0 159.3V153.4"/><circle class="nk" cx="94.0" cy="156.3" r="4.5"/><text class="dg" x="94.0" y="144.4" text-anchor="middle">4,04</text><text class="tik" x="94.0" y="232" text-anchor="middle">orta</text><path class="hat" d="M151.0 183.4V178.9"/><circle class="nk" cx="151.0" cy="181.2" r="4.5"/><text class="dg" x="151.0" y="169.9" text-anchor="middle">3,39</text><text class="tik" x="151.0" y="232" text-anchor="middle">son</text></svg><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="Kale: açılış 5,25, orta 5,70, son 5,80"><use href="#tR" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">Kale</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 5</text><path class="cz" d="M37.0 186.4L94.0 169.3L151.0 165.8"/><path class="hat" d="M37.0 189.2V183.6"/><circle class="nk" cx="37.0" cy="186.4" r="4.5"/><text class="dg" x="37.0" y="174.6" text-anchor="middle">5,25</text><text class="tik" x="37.0" y="232" text-anchor="middle">açılış</text><path class="hat" d="M94.0 172.1V166.5"/><circle class="nk" cx="94.0" cy="169.3" r="4.5"/><text class="dg" x="94.0" y="157.5" text-anchor="middle">5,70</text><text class="tik" x="94.0" y="232" text-anchor="middle">orta</text><path class="hat" d="M151.0 168.4V163.2"/><circle class="nk" cx="151.0" cy="165.8" r="4.5"/><text class="dg" x="151.0" y="154.2" text-anchor="middle">5,80</text><text class="tik" x="151.0" y="232" text-anchor="middle">son</text></svg><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="Vezir: açılış 11,49, orta 11,72, son 11,12"><use href="#tQ" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">Vezir</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 9</text><path class="cz" d="M37.0 101.2L94.0 92.5L151.0 115.4"/><path class="hat" d="M37.0 106.9V95.6"/><circle class="nk" cx="37.0" cy="101.2" r="4.5"/><text class="dg" x="37.0" y="86.6" text-anchor="middle">11,49</text><text class="tik" x="37.0" y="232" text-anchor="middle">açılış</text><path class="hat" d="M94.0 98.7V86.2"/><circle class="nk" cx="94.0" cy="92.5" r="4.5"/><text class="dg" x="94.0" y="77.2" text-anchor="middle">11,72</text><text class="tik" x="94.0" y="232" text-anchor="middle">orta</text><path class="hat" d="M151.0 122.7V108.1"/><circle class="nk" cx="151.0" cy="115.4" r="4.5"/><text class="dg" x="151.0" y="99.1" text-anchor="middle">11,12</text><text class="tik" x="151.0" y="232" text-anchor="middle">son</text></svg><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="Fil çifti: açılış 0,18, orta 0,33, son 0,78"><use href="#tB" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><use href="#tB" x="21.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="56" y="44">Fil çifti</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitapta yok</text><path class="cz" d="M37.0 189.1L94.0 183.6L151.0 166.4"/><path class="hat" d="M37.0 195.1V183.1"/><circle class="nk" cx="37.0" cy="189.1" r="4.5"/><text class="dg" x="37.0" y="174.1" text-anchor="middle">0,18</text><text class="tik" x="37.0" y="232" text-anchor="middle">açılış</text><path class="hat" d="M94.0 188.6V178.6"/><circle class="nk" cx="94.0" cy="183.6" r="4.5"/><text class="dg" x="94.0" y="169.6" text-anchor="middle">0,33</text><text class="tik" x="94.0" y="232" text-anchor="middle">orta</text><path class="hat" d="M151.0 175.4V157.3"/><circle class="nk" cx="151.0" cy="166.4" r="4.5"/><text class="dg" x="151.0" y="148.3" text-anchor="middle">0,78</text><text class="tik" x="151.0" y="232" text-anchor="middle">son</text></svg></div>
+<figcaption>Kesikli çizgi kitaptaki değer, üstündeki çizgiler birer piyon fazlası. Noktaların ucundaki kısa dikey çizgiler ölçümün belirsizliği.</figcaption>
+<details><summary>Sayıları göster</summary><div class="kaydir"><table><thead><tr><th>Evre</th><th>At</th><th>Fil</th><th>Kale</th><th>Vezir</th><th>Fil çifti</th></tr></thead><tbody><tr><th>Açılış</th><td>3,82 <small>±0,03</small></td><td>4,13 <small>±0,07</small></td><td>5,25 <small>±0,04</small></td><td>11,49 <small>±0,07</small></td><td>0,18 <small>±0,08</small></td></tr><tr><th>Orta oyun</th><td>3,88 <small>±0,03</small></td><td>4,04 <small>±0,04</small></td><td>5,70 <small>±0,04</small></td><td>11,72 <small>±0,08</small></td><td>0,33 <small>±0,07</small></td></tr><tr><th>Oyun sonu</th><td>3,33 <small>±0,03</small></td><td>3,39 <small>±0,03</small></td><td>5,80 <small>±0,03</small></td><td>11,12 <small>±0,10</small></td><td>0,78 <small>±0,12</small></td></tr><tr><th>Ortalama</th><td>3,68 <small>±0,02</small></td><td>3,85 <small>±0,03</small></td><td>5,58 <small>±0,02</small></td><td>11,45 <small>±0,05</small></td><td>0,43 <small>±0,05</small></td></tr></tbody></table></div><p class="a" style="margin-top:.9em"><small>± standart hatadır. 18.840 oyun, hamle başına 4.000 ve 16.000 konum.</small></p></details>
+</figure>
+</section>
+
+<section class="kap bolum">
+<div class="iki"><h2>Kitap neden düşük kalıyor?</h2>
+<div class="metin"><p>Aynı oyuncuyu iki ayrı yoldan ölçtük. Önce kendi hâlinde oynadığı 24.000 oyunu izledik: Kimde hangi taş fazlaydı, oyunu kim kazandı? Sayılar kitabınkine yakın çıktı.</p>
+<p>Sonra taşları kurayla biz eksilttik. Aynı oyuncunun aynı taşları bu kez belirgin biçimde daha değerliydi.</p>
+<p>Aradaki farkı şöyle açıklıyoruz: Kimse atını boşuna vermez. Veren, karşılığında saldırı ya da daha iyi bir konum alır. Oyunu yalnız izleyen bu karşılığı görmez, atı olduğundan ucuz sanır. Kitaptaki değerler de oynanmış oyunların deneyiminden süzüldüğü için aynı yönde yanılıyor olabilir.</p></div></div>
+<figure>
+<div class="acik"><span><i class="iK"></i>kitap</span><span><i class="iH"></i>oyunu izleyince</span><span><i class="iN"></i>taşı biz eksiltince</span></div>
+<ol class="ikiyol"><li data-m="At
+kitap: 3
+izleyince: 2,95 (±0,05)
+eksiltince: 3,47 (±0,02)"><span class="ad"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tN" width="100" height="180"/></svg>At</span><span class="ray"><i class="kt" style="left:25.00%"></i><i class="ara" style="left:24.62%;width:4.29%"></i><i class="hal" style="left:24.62%"></i><i class="top" style="left:28.91%"></i><span class="sl" style="right:75.38%">2,95</span><b class="sg" style="left:28.91%">3,47</b></span></li><li data-m="Fil
+kitap: 3
+izleyince: 3,01 (±0,05)
+eksiltince: 3,64 (±0,04)"><span class="ad"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tB" width="100" height="180"/></svg>Fil</span><span class="ray"><i class="kt" style="left:25.00%"></i><i class="ara" style="left:25.09%;width:5.20%"></i><i class="hal" style="left:25.09%"></i><i class="top" style="left:30.29%"></i><span class="sl" style="right:74.91%">3,01</span><b class="sg" style="left:30.29%">3,64</b></span></li><li data-m="Kale
+kitap: 5
+izleyince: 4,45 (±0,07)
+eksiltince: 5,25 (±0,02)"><span class="ad"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tR" width="100" height="180"/></svg>Kale</span><span class="ray"><i class="kt" style="left:41.67%"></i><i class="ara" style="left:37.12%;width:6.63%"></i><i class="hal" style="left:37.12%"></i><i class="top" style="left:43.75%"></i><span class="sl" style="right:62.88%">4,45</span><b class="sg" style="left:43.75%">5,25</b></span></li><li data-m="Vezir
+kitap: 9
+izleyince: 9,20 (±0,16)
+eksiltince: 10,95 (±0,06)"><span class="ad"><svg class="t" viewBox="8 0 84 178" aria-hidden="true"><use href="#tQ" width="100" height="180"/></svg>Vezir</span><span class="ray"><i class="kt" style="left:75.00%"></i><i class="ara" style="left:76.70%;width:14.56%"></i><i class="hal" style="left:76.70%"></i><i class="top" style="left:91.27%"></i><span class="sl" style="right:23.30%">9,20</span><b class="sg" style="left:91.27%">10,95</b></span></li></ol>
+<div class="olcek" aria-hidden="true"><i></i><div><span style="left:0">0</span><span style="left:25%">3</span><span style="left:50%">6</span><span style="left:75%">9</span><span style="left:100%">12 piyon</span></div></div>
+<figcaption>Oyuncu, hamle başına 1.000 konum inceleyen Stockfish (yaklaşık 2600 Elo). Baştaki tablo daha güçlü ayarlarla ölçüldüğü için oradaki değerler biraz daha yüksek.</figcaption>
+</figure>
+</section>
+
+<section class="kap bolum">
+<div class="iki"><h2>Taş, ustanın elinde değerlenir</h2><div class="metin"><p>Değer yalnız taşın kendisinden gelmiyor. Aynı taş, oynayan ustalaştıkça daha çok iş görüyor. Bunu hem sıfırdan öğrenen motorda hem insanlarda gördük.</p></div></div>
+<div class="yan hiza" style="margin-top:clamp(40px,5vw,64px)">
+<div><div><h3>Sıfırdan öğrenen motor</h3>
+<p>Motorumuz ilk oyunlarını rastgele oynadı; o sırada vezir yalnız iki piyon ediyordu. Kendi oyunlarından öğrendikçe değerler yükseldi ve birkaç turda yerine oturdu.</p>
+<p>Öğrenmeyi üç ayrı noktadan başlattık: taşlara hiç değer vermeden, hepsini eşit sayarak ve ters bir tabloyla (piyon 9, vezir 1). Üçü de aynı yere vardı.</p></div>
+<figure><svg class="gr gn" viewBox="0 0 560 430" aria-hidden="true"><path class="tab" d="M30 380.0H432"/><text class="tik" x="22" y="384.0" text-anchor="end">0</text><path class="kil" d="M30 288.0H432"/><text class="tik" x="22" y="292.0" text-anchor="end">3</text><path class="kil" d="M30 196.0H432"/><text class="tik" x="22" y="200.0" text-anchor="end">6</text><path class="kil" d="M30 104.0H432"/><text class="tik" x="22" y="108.0" text-anchor="end">9</text><path class="kil" d="M30 12.0H432"/><text class="tik" x="22" y="16.0" text-anchor="end">12</text><text class="tik" x="30.0" y="400" text-anchor="middle">1</text><text class="tik" x="74.7" y="400" text-anchor="middle">2</text><text class="tik" x="119.3" y="400" text-anchor="middle">3</text><text class="tik" x="164.0" y="400" text-anchor="middle">4</text><text class="tik" x="208.7" y="400" text-anchor="middle">5</text><text class="tik" x="253.3" y="400" text-anchor="middle">6</text><text class="tik" x="298.0" y="400" text-anchor="middle">7</text><text class="tik" x="342.7" y="400" text-anchor="middle">8</text><text class="tik" x="387.3" y="400" text-anchor="middle">9</text><text class="tik" x="432.0" y="400" text-anchor="middle">10</text><text class="tik" x="231" y="422" text-anchor="middle">öğrenme turu (her biri 7.000 oyun)</text><path class="inc" d="M30.0 314.8L74.7 135.2L119.3 42.1L164.0 25.6L208.7 68.2L253.3 60.5L298.0 56.2L342.7 65.2L387.3 80.8L432.0 56.5"/><path class="inc" d="M30.0 309.4L74.7 130.8L119.3 37.9L164.0 28.0L208.7 52.4L253.3 29.5L298.0 4.7L342.7 74.0L387.3 60.6L432.0 87.8"/><path class="inc" d="M30.0 318.2L74.7 173.1L119.3 102.2L164.0 37.8L208.7 63.4L253.3 53.4L298.0 30.2L342.7 47.5L387.3 74.4L432.0 22.0"/><path class="cz" d="M30.0 314.1L74.7 146.4L119.3 60.8L164.0 30.5L208.7 61.3L253.3 47.8L298.0 30.4L342.7 62.2L387.3 71.9L432.0 55.4"/><use href="#tQ" x="444.2" y="40.1" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="60.4">Vezir <tspan class="sy">10,6</tspan></text><path class="inc" d="M30.0 322.7L74.7 257.7L119.3 250.3L164.0 240.7L208.7 240.0L253.3 234.8L298.0 238.3L342.7 240.0L387.3 249.6L432.0 243.7"/><path class="inc" d="M30.0 314.8L74.7 259.8L119.3 229.5L164.0 218.4L208.7 220.6L253.3 225.6L298.0 235.9L342.7 235.4L387.3 233.6L432.0 243.7"/><path class="inc" d="M30.0 332.0L74.7 271.6L119.3 250.9L164.0 228.7L208.7 235.9L253.3 245.6L298.0 228.3L342.7 223.7L387.3 238.9L432.0 222.7"/><path class="cz" d="M30.0 323.2L74.7 263.1L119.3 243.6L164.0 229.3L208.7 232.2L253.3 235.3L298.0 234.2L342.7 233.0L387.3 240.7L432.0 236.7"/><use href="#tR" x="444.2" y="217.3" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="237.7">Kale <tspan class="sy">4,7</tspan></text><path class="inc" d="M30.0 333.9L74.7 303.7L119.3 296.5L164.0 282.8L208.7 294.4L253.3 289.6L298.0 286.4L342.7 295.3L387.3 293.8L432.0 287.2"/><path class="inc" d="M30.0 333.9L74.7 300.3L119.3 281.2L164.0 276.8L208.7 278.5L253.3 285.3L298.0 281.5L342.7 288.4L387.3 286.4L432.0 293.8"/><path class="inc" d="M30.0 346.4L74.7 312.6L119.3 298.6L164.0 285.7L208.7 290.0L253.3 277.3L298.0 277.2L342.7 283.8L387.3 291.3L432.0 280.0"/><path class="cz" d="M30.0 338.0L74.7 305.6L119.3 292.1L164.0 281.8L208.7 287.6L253.3 284.1L298.0 281.7L342.7 289.2L387.3 290.5L432.0 287.0"/><use href="#tB" x="444.2" y="264.7" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="285.0">Fil <tspan class="sy">3,0</tspan></text><path class="inc" d="M30.0 340.7L74.7 316.6L119.3 300.6L164.0 301.7L208.7 305.0L253.3 296.7L298.0 298.7L342.7 302.8L387.3 298.4L432.0 296.9"/><path class="inc" d="M30.0 347.0L74.7 313.1L119.3 297.6L164.0 297.6L208.7 290.5L253.3 291.2L298.0 289.6L342.7 296.6L387.3 293.3L432.0 301.7"/><path class="inc" d="M30.0 363.2L74.7 320.4L119.3 308.6L164.0 293.6L208.7 295.5L253.3 293.1L298.0 286.6L342.7 289.8L387.3 306.5L432.0 292.1"/><path class="cz" d="M30.0 350.3L74.7 316.7L119.3 302.3L164.0 297.6L208.7 297.0L253.3 293.7L298.0 291.6L342.7 296.4L387.3 299.4L432.0 296.9"/><use href="#tN" x="444.2" y="290.5" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="310.9">At <tspan class="sy">2,7</tspan></text><rect class="yak" x="7.7" y="12" width="44.7" height="368" data-m="1. tur
+Vezir: 2,1
+Kale: 1,9
+Fil: 1,4
+At: 1,0"/><rect class="yak" x="52.3" y="12" width="44.7" height="368" data-m="2. tur
+Vezir: 7,6
+Kale: 3,8
+Fil: 2,4
+At: 2,1"/><rect class="yak" x="97.0" y="12" width="44.7" height="368" data-m="3. tur
+Vezir: 10,4
+Kale: 4,4
+Fil: 2,9
+At: 2,5"/><rect class="yak" x="141.7" y="12" width="44.7" height="368" data-m="4. tur
+Vezir: 11,4
+Kale: 4,9
+Fil: 3,2
+At: 2,7"/><rect class="yak" x="186.3" y="12" width="44.7" height="368" data-m="5. tur
+Vezir: 10,4
+Kale: 4,8
+Fil: 3,0
+At: 2,7"/><rect class="yak" x="231.0" y="12" width="44.7" height="368" data-m="6. tur
+Vezir: 10,8
+Kale: 4,7
+Fil: 3,1
+At: 2,8"/><rect class="yak" x="275.7" y="12" width="44.7" height="368" data-m="7. tur
+Vezir: 11,4
+Kale: 4,8
+Fil: 3,2
+At: 2,9"/><rect class="yak" x="320.3" y="12" width="44.7" height="368" data-m="8. tur
+Vezir: 10,4
+Kale: 4,8
+Fil: 3,0
+At: 2,7"/><rect class="yak" x="365.0" y="12" width="44.7" height="368" data-m="9. tur
+Vezir: 10,0
+Kale: 4,5
+Fil: 2,9
+At: 2,6"/><rect class="yak" x="409.7" y="12" width="44.7" height="368" data-m="10. tur
+Vezir: 10,6
+Kale: 4,7
+Fil: 3,0
+At: 2,7"/></svg><svg class="gr dr" viewBox="0 0 350 380" aria-hidden="true"><path class="tab" d="M22 330.0H242"/><text class="tik" x="14" y="334.0" text-anchor="end">0</text><path class="kil" d="M22 250.5H242"/><text class="tik" x="14" y="254.5" text-anchor="end">3</text><path class="kil" d="M22 171.0H242"/><text class="tik" x="14" y="175.0" text-anchor="end">6</text><path class="kil" d="M22 91.5H242"/><text class="tik" x="14" y="95.5" text-anchor="end">9</text><path class="kil" d="M22 12.0H242"/><text class="tik" x="14" y="16.0" text-anchor="end">12</text><text class="tik" x="22.0" y="350" text-anchor="middle">1</text><text class="tik" x="46.4" y="350" text-anchor="middle">2</text><text class="tik" x="70.9" y="350" text-anchor="middle">3</text><text class="tik" x="95.3" y="350" text-anchor="middle">4</text><text class="tik" x="119.8" y="350" text-anchor="middle">5</text><text class="tik" x="144.2" y="350" text-anchor="middle">6</text><text class="tik" x="168.7" y="350" text-anchor="middle">7</text><text class="tik" x="193.1" y="350" text-anchor="middle">8</text><text class="tik" x="217.6" y="350" text-anchor="middle">9</text><text class="tik" x="242.0" y="350" text-anchor="middle">10</text><text class="tik" x="132" y="372" text-anchor="middle">öğrenme turu (her biri 7.000 oyun)</text><path class="inc" d="M22.0 273.6L46.4 118.5L70.9 38.0L95.3 23.8L119.8 60.6L144.2 53.9L168.7 50.2L193.1 58.0L217.6 71.5L242.0 50.5"/><path class="inc" d="M22.0 269.0L46.4 114.6L70.9 34.4L95.3 25.8L119.8 46.9L144.2 27.1L168.7 5.7L193.1 65.6L217.6 54.0L242.0 77.5"/><path class="inc" d="M22.0 276.6L46.4 151.2L70.9 90.0L95.3 34.3L119.8 56.4L144.2 47.8L168.7 27.8L193.1 42.7L217.6 65.9L242.0 20.6"/><path class="cz" d="M22.0 273.0L46.4 128.1L70.9 54.1L95.3 28.0L119.8 54.6L144.2 42.9L168.7 27.9L193.1 55.4L217.6 63.8L242.0 49.5"/><use href="#tQ" x="254.2" y="34.2" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="54.5">Vezir <tspan class="sy">10,6</tspan></text><path class="inc" d="M22.0 280.5L46.4 224.4L70.9 217.9L95.3 209.6L119.8 209.0L144.2 204.5L168.7 207.5L193.1 209.0L217.6 217.3L242.0 212.2"/><path class="inc" d="M22.0 273.7L46.4 226.1L70.9 200.0L95.3 190.4L119.8 192.2L144.2 196.6L168.7 205.5L193.1 205.1L217.6 203.5L242.0 212.2"/><path class="inc" d="M22.0 288.5L46.4 236.3L70.9 218.4L95.3 199.2L119.8 205.5L144.2 213.9L168.7 198.9L193.1 194.9L217.6 208.1L242.0 194.1"/><path class="cz" d="M22.0 280.9L46.4 229.0L70.9 212.1L95.3 199.7L119.8 202.2L144.2 205.0L168.7 204.0L193.1 203.0L217.6 209.6L242.0 206.2"/><use href="#tR" x="254.2" y="186.8" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="207.2">Kale <tspan class="sy">4,7</tspan></text><path class="inc" d="M22.0 290.2L46.4 264.1L70.9 257.9L95.3 246.0L119.8 256.1L144.2 251.9L168.7 249.1L193.1 256.8L217.6 255.5L242.0 249.8"/><path class="inc" d="M22.0 290.1L46.4 261.1L70.9 244.6L95.3 240.8L119.8 242.3L144.2 248.2L168.7 244.9L193.1 250.9L217.6 249.1L242.0 255.5"/><path class="inc" d="M22.0 300.9L46.4 271.8L70.9 259.7L95.3 248.5L119.8 252.2L144.2 241.2L168.7 241.2L193.1 246.9L217.6 253.3L242.0 243.6"/><path class="cz" d="M22.0 293.7L46.4 265.7L70.9 254.1L95.3 245.1L119.8 250.2L144.2 247.1L168.7 245.1L193.1 251.5L217.6 252.6L242.0 249.7"/><use href="#tB" x="254.2" y="227.3" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="247.7">Fil <tspan class="sy">3,0</tspan></text><path class="inc" d="M22.0 296.1L46.4 275.2L70.9 261.4L95.3 262.3L119.8 265.2L144.2 258.0L168.7 259.7L193.1 263.3L217.6 259.5L242.0 258.2"/><path class="inc" d="M22.0 301.5L46.4 272.2L70.9 258.8L95.3 258.8L119.8 252.7L144.2 253.3L168.7 251.8L193.1 257.9L217.6 255.0L242.0 262.4"/><path class="inc" d="M22.0 315.5L46.4 278.5L70.9 268.3L95.3 255.3L119.8 256.9L144.2 254.9L168.7 249.3L193.1 252.1L217.6 266.5L242.0 254.0"/><path class="cz" d="M22.0 304.4L46.4 275.3L70.9 262.8L95.3 258.8L119.8 258.3L144.2 255.4L168.7 253.6L193.1 257.8L217.6 260.3L242.0 258.2"/><use href="#tN" x="254.2" y="251.8" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="272.2">At <tspan class="sy">2,7</tspan></text><rect class="yak" x="9.8" y="12" width="24.4" height="318" data-m="1. tur
+Vezir: 2,1
+Kale: 1,9
+Fil: 1,4
+At: 1,0"/><rect class="yak" x="34.2" y="12" width="24.4" height="318" data-m="2. tur
+Vezir: 7,6
+Kale: 3,8
+Fil: 2,4
+At: 2,1"/><rect class="yak" x="58.7" y="12" width="24.4" height="318" data-m="3. tur
+Vezir: 10,4
+Kale: 4,4
+Fil: 2,9
+At: 2,5"/><rect class="yak" x="83.1" y="12" width="24.4" height="318" data-m="4. tur
+Vezir: 11,4
+Kale: 4,9
+Fil: 3,2
+At: 2,7"/><rect class="yak" x="107.6" y="12" width="24.4" height="318" data-m="5. tur
+Vezir: 10,4
+Kale: 4,8
+Fil: 3,0
+At: 2,7"/><rect class="yak" x="132.0" y="12" width="24.4" height="318" data-m="6. tur
+Vezir: 10,8
+Kale: 4,7
+Fil: 3,1
+At: 2,8"/><rect class="yak" x="156.4" y="12" width="24.4" height="318" data-m="7. tur
+Vezir: 11,4
+Kale: 4,8
+Fil: 3,2
+At: 2,9"/><rect class="yak" x="180.9" y="12" width="24.4" height="318" data-m="8. tur
+Vezir: 10,4
+Kale: 4,8
+Fil: 3,0
+At: 2,7"/><rect class="yak" x="205.3" y="12" width="24.4" height="318" data-m="9. tur
+Vezir: 10,0
+Kale: 4,5
+Fil: 2,9
+At: 2,6"/><rect class="yak" x="229.8" y="12" width="24.4" height="318" data-m="10. tur
+Vezir: 10,6
+Kale: 4,7
+Fil: 3,0
+At: 2,7"/></svg>
+<figcaption>Motorun kendi oyunlarından çıkardığı değer, piyon cinsinden. İnce çizgiler üç ayrı başlangıç, kalın çizgi ortalaması. Sağdaki sayılar son altı turun ortalaması.</figcaption>
+<details><summary>Sayıları göster</summary><div class="kaydir"><table><thead><tr><th>Üç başlangıcın ortalaması</th><th>At</th><th>Fil</th><th>Kale</th><th>Vezir</th></tr></thead><tbody><tr><th>1. tur</th><td>0,97</td><td>1,37</td><td>1,85</td><td>2,15</td></tr><tr><th>2. tur</th><td>2,06</td><td>2,43</td><td>3,81</td><td>7,62</td></tr><tr><th>3. tur</th><td>2,53</td><td>2,87</td><td>4,45</td><td>10,41</td></tr><tr><th>4. tur</th><td>2,69</td><td>3,20</td><td>4,92</td><td>11,40</td></tr><tr><th>5. tur</th><td>2,71</td><td>3,01</td><td>4,82</td><td>10,39</td></tr><tr><th>6. tur</th><td>2,82</td><td>3,13</td><td>4,72</td><td>10,83</td></tr><tr><th>7. tur</th><td>2,88</td><td>3,20</td><td>4,76</td><td>11,40</td></tr><tr><th>8. tur</th><td>2,73</td><td>2,96</td><td>4,79</td><td>10,36</td></tr><tr><th>9. tur</th><td>2,63</td><td>2,92</td><td>4,54</td><td>10,05</td></tr><tr><th>10. tur</th><td>2,71</td><td>3,03</td><td>4,67</td><td>10,58</td></tr></tbody></table></div></details></figure></div>
+<div><div><h3>Acemi ile usta</h3>
+<p>Lichess oyunlarında, sakin bir anda tam bir taş önde olan oyuncunun oyun bitince kaç puan aldığına baktık. 1200’ün altındaki oyuncu bir at öndeyken 100 oyunda 65 puan alıyor. 2100’ün üstündeki oyuncu aynı atla 77 puana çıkıyor.</p>
+<p>İnsanlarda ustalık en çok piyonun değerini artırıyor. Bu yüzden öteki taşların piyon cinsinden karşılığı güçle birlikte düşüyor: vezir 1200’ün altında 12, 2400’ün üstünde 9 piyon.</p></div>
+<figure><svg class="gr gn izl" viewBox="0 0 560 430" aria-hidden="true"><path class="tab" d="M34 380.0H432"/><text class="tik" x="26" y="384.0" text-anchor="end">50</text><path class="kil" d="M34 306.4H432"/><text class="tik" x="26" y="310.4" text-anchor="end">60</text><path class="kil" d="M34 232.8H432"/><text class="tik" x="26" y="236.8" text-anchor="end">70</text><path class="kil" d="M34 159.2H432"/><text class="tik" x="26" y="163.2" text-anchor="end">80</text><path class="kil" d="M34 85.6H432"/><text class="tik" x="26" y="89.6" text-anchor="end">90</text><path class="kil" d="M34 12.0H432"/><text class="tik" x="26" y="16.0" text-anchor="end">100</text><path class="cen" d="M83.8 380v6"/><text class="tik" x="83.8" y="400" text-anchor="middle">1200</text><path class="cen" d="M183.2 380v6"/><text class="tik" x="183.2" y="400" text-anchor="middle">1500</text><path class="cen" d="M282.8 380v6"/><text class="tik" x="282.8" y="400" text-anchor="middle">1800</text><path class="cen" d="M382.2 380v6"/><text class="tik" x="382.2" y="400" text-anchor="middle">2100</text><text class="tik" x="233" y="422" text-anchor="middle">oyuncunun Lichess puanı</text><path class="cz" d="M34.0 131.2L133.5 98.8L233.0 90.6L332.5 90.8L432.0 93.8"/><circle class="nk" cx="34.0" cy="131.2" r="4"/><circle class="nk" cx="133.5" cy="98.8" r="4"/><circle class="nk" cx="233.0" cy="90.6" r="4"/><circle class="nk" cx="332.5" cy="90.8" r="4"/><circle class="nk" cx="432.0" cy="93.8" r="4"/><use href="#tQ" x="444.2" y="78.4" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="98.8">Vezir <tspan class="sy">89</tspan></text><path class="cz" d="M34.0 195.2L133.5 158.5L233.0 142.3L332.5 137.4L432.0 134.0"/><circle class="nk" cx="34.0" cy="195.2" r="4"/><circle class="nk" cx="133.5" cy="158.5" r="4"/><circle class="nk" cx="233.0" cy="142.3" r="4"/><circle class="nk" cx="332.5" cy="137.4" r="4"/><circle class="nk" cx="432.0" cy="134.0" r="4"/><use href="#tR" x="444.2" y="116.6" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="137.0">Kale <tspan class="sy">83</tspan></text><path class="cz" d="M34.0 258.9L133.5 225.5L233.0 201.7L332.5 178.8L432.0 163.5"/><circle class="nk" cx="34.0" cy="258.9" r="4"/><circle class="nk" cx="133.5" cy="225.5" r="4"/><circle class="nk" cx="233.0" cy="201.7" r="4"/><circle class="nk" cx="332.5" cy="178.8" r="4"/><circle class="nk" cx="432.0" cy="163.5" r="4"/><use href="#tB" x="444.2" y="141.1" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="161.5">Fil <tspan class="sy">79</tspan></text><path class="cz" d="M34.0 272.0L133.5 239.7L233.0 214.3L332.5 196.3L432.0 183.4"/><circle class="nk" cx="34.0" cy="272.0" r="4"/><circle class="nk" cx="133.5" cy="239.7" r="4"/><circle class="nk" cx="233.0" cy="214.3" r="4"/><circle class="nk" cx="332.5" cy="196.3" r="4"/><circle class="nk" cx="432.0" cy="183.4" r="4"/><use href="#tN" x="444.2" y="173.0" width="15.6" height="28.0" class="ik"/><text class="et" x="466.0" y="193.4">At <tspan class="sy">77</tspan></text><path class="cz" d="M34.0 345.7L133.5 338.1L233.0 330.2L332.5 323.6L432.0 311.2"/><circle class="nk" cx="34.0" cy="345.7" r="4"/><circle class="nk" cx="133.5" cy="338.1" r="4"/><circle class="nk" cx="233.0" cy="330.2" r="4"/><circle class="nk" cx="332.5" cy="323.6" r="4"/><circle class="nk" cx="432.0" cy="311.2" r="4"/><use href="#tP" x="443.7" y="293.9" width="16.7" height="30.0" class="ik"/><text class="et" x="466.0" y="316.2">Piyon <tspan class="sy">59</tspan></text><rect class="yak" x="-15.8" y="12" width="99.5" height="368" data-m="1200 altı
+Vezir öndeyken: 83,8
+Kale öndeyken: 75,1
+Fil öndeyken: 66,5
+At öndeyken: 64,7
+Piyon öndeyken: 54,7"/><rect class="yak" x="83.8" y="12" width="99.5" height="368" data-m="1200–1500
+Vezir öndeyken: 88,2
+Kale öndeyken: 80,1
+Fil öndeyken: 71,0
+At öndeyken: 69,1
+Piyon öndeyken: 55,7"/><rect class="yak" x="183.2" y="12" width="99.5" height="368" data-m="1500–1800
+Vezir öndeyken: 89,3
+Kale öndeyken: 82,3
+Fil öndeyken: 74,2
+At öndeyken: 72,5
+Piyon öndeyken: 56,8"/><rect class="yak" x="282.8" y="12" width="99.5" height="368" data-m="1800–2100
+Vezir öndeyken: 89,3
+Kale öndeyken: 83,0
+Fil öndeyken: 77,3
+At öndeyken: 75,0
+Piyon öndeyken: 57,7"/><rect class="yak" x="382.2" y="12" width="99.5" height="368" data-m="2100 üstü
+Vezir öndeyken: 88,9
+Kale öndeyken: 83,4
+Fil öndeyken: 79,4
+At öndeyken: 76,7
+Piyon öndeyken: 59,3"/></svg><svg class="gr dr izl" viewBox="0 0 350 380" aria-hidden="true"><path class="tab" d="M26 330.0H242"/><text class="tik" x="18" y="334.0" text-anchor="end">50</text><path class="kil" d="M26 266.4H242"/><text class="tik" x="18" y="270.4" text-anchor="end">60</text><path class="kil" d="M26 202.8H242"/><text class="tik" x="18" y="206.8" text-anchor="end">70</text><path class="kil" d="M26 139.2H242"/><text class="tik" x="18" y="143.2" text-anchor="end">80</text><path class="kil" d="M26 75.6H242"/><text class="tik" x="18" y="79.6" text-anchor="end">90</text><path class="kil" d="M26 12.0H242"/><text class="tik" x="18" y="16.0" text-anchor="end">100</text><path class="cen" d="M53.0 330v6"/><text class="tik" x="53.0" y="350" text-anchor="middle">1200</text><path class="cen" d="M107.0 330v6"/><text class="tik" x="107.0" y="350" text-anchor="middle">1500</text><path class="cen" d="M161.0 330v6"/><text class="tik" x="161.0" y="350" text-anchor="middle">1800</text><path class="cen" d="M215.0 330v6"/><text class="tik" x="215.0" y="350" text-anchor="middle">2100</text><text class="tik" x="134" y="372" text-anchor="middle">oyuncunun Lichess puanı</text><path class="cz" d="M26.0 115.0L80.0 87.0L134.0 79.9L188.0 80.1L242.0 82.7"/><circle class="nk" cx="26.0" cy="115.0" r="4"/><circle class="nk" cx="80.0" cy="87.0" r="4"/><circle class="nk" cx="134.0" cy="79.9" r="4"/><circle class="nk" cx="188.0" cy="80.1" r="4"/><circle class="nk" cx="242.0" cy="82.7" r="4"/><use href="#tQ" x="254.2" y="67.3" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="87.7">Vezir <tspan class="sy">89</tspan></text><path class="cz" d="M26.0 170.3L80.0 138.6L134.0 124.6L188.0 120.4L242.0 117.4"/><circle class="nk" cx="26.0" cy="170.3" r="4"/><circle class="nk" cx="80.0" cy="138.6" r="4"/><circle class="nk" cx="134.0" cy="124.6" r="4"/><circle class="nk" cx="188.0" cy="120.4" r="4"/><circle class="nk" cx="242.0" cy="117.4" r="4"/><use href="#tR" x="254.2" y="100.0" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="120.4">Kale <tspan class="sy">83</tspan></text><path class="cz" d="M26.0 225.3L80.0 196.5L134.0 176.0L188.0 156.1L242.0 142.9"/><circle class="nk" cx="26.0" cy="225.3" r="4"/><circle class="nk" cx="80.0" cy="196.5" r="4"/><circle class="nk" cx="134.0" cy="176.0" r="4"/><circle class="nk" cx="188.0" cy="156.1" r="4"/><circle class="nk" cx="242.0" cy="142.9" r="4"/><use href="#tB" x="254.2" y="120.5" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="140.9">Fil <tspan class="sy">79</tspan></text><path class="cz" d="M26.0 236.6L80.0 208.8L134.0 186.8L188.0 171.3L242.0 160.1"/><circle class="nk" cx="26.0" cy="236.6" r="4"/><circle class="nk" cx="80.0" cy="208.8" r="4"/><circle class="nk" cx="134.0" cy="186.8" r="4"/><circle class="nk" cx="188.0" cy="171.3" r="4"/><circle class="nk" cx="242.0" cy="160.1" r="4"/><use href="#tN" x="254.2" y="149.7" width="15.6" height="28.0" class="ik"/><text class="et" x="276.0" y="170.1">At <tspan class="sy">77</tspan></text><path class="cz" d="M26.0 300.4L80.0 293.8L134.0 286.9L188.0 281.3L242.0 270.5"/><circle class="nk" cx="26.0" cy="300.4" r="4"/><circle class="nk" cx="80.0" cy="293.8" r="4"/><circle class="nk" cx="134.0" cy="286.9" r="4"/><circle class="nk" cx="188.0" cy="281.3" r="4"/><circle class="nk" cx="242.0" cy="270.5" r="4"/><use href="#tP" x="253.7" y="253.2" width="16.7" height="30.0" class="ik"/><text class="et" x="276.0" y="275.5">Piyon <tspan class="sy">59</tspan></text><rect class="yak" x="-1.0" y="12" width="54.0" height="318" data-m="1200 altı
+Vezir öndeyken: 83,8
+Kale öndeyken: 75,1
+Fil öndeyken: 66,5
+At öndeyken: 64,7
+Piyon öndeyken: 54,7"/><rect class="yak" x="53.0" y="12" width="54.0" height="318" data-m="1200–1500
+Vezir öndeyken: 88,2
+Kale öndeyken: 80,1
+Fil öndeyken: 71,0
+At öndeyken: 69,1
+Piyon öndeyken: 55,7"/><rect class="yak" x="107.0" y="12" width="54.0" height="318" data-m="1500–1800
+Vezir öndeyken: 89,3
+Kale öndeyken: 82,3
+Fil öndeyken: 74,2
+At öndeyken: 72,5
+Piyon öndeyken: 56,8"/><rect class="yak" x="161.0" y="12" width="54.0" height="318" data-m="1800–2100
+Vezir öndeyken: 89,3
+Kale öndeyken: 83,0
+Fil öndeyken: 77,3
+At öndeyken: 75,0
+Piyon öndeyken: 57,7"/><rect class="yak" x="215.0" y="12" width="54.0" height="318" data-m="2100 üstü
+Vezir öndeyken: 88,9
+Kale öndeyken: 83,4
+Fil öndeyken: 79,4
+At öndeyken: 76,7
+Piyon öndeyken: 59,3"/></svg>
+<figcaption>Bir taş önde olan oyuncunun 100 oyunda aldığı puan. 50 eşitlik demek.</figcaption>
+<details><summary>Sayıları göster</summary><div class="kaydir"><table><thead><tr><th>Lichess puanı</th><th>Piyon</th><th>At</th><th>Fil</th><th>Kale</th><th>Vezir</th></tr></thead><tbody><tr><th>1200 altı</th><td>54,7 <small>±0,1</small></td><td>64,7 <small>±0,3</small></td><td>66,5 <small>±0,3</small></td><td>75,1 <small>±0,4</small></td><td>83,8 <small>±0,4</small></td></tr><tr><th>1200–1500</th><td>55,7 <small>±0,1</small></td><td>69,1 <small>±0,2</small></td><td>71,0 <small>±0,2</small></td><td>80,1 <small>±0,3</small></td><td>88,2 <small>±0,3</small></td></tr><tr><th>1500–1800</th><td>56,8 <small>±0,1</small></td><td>72,5 <small>±0,2</small></td><td>74,2 <small>±0,2</small></td><td>82,3 <small>±0,3</small></td><td>89,3 <small>±0,3</small></td></tr><tr><th>1800–2100</th><td>57,7 <small>±0,1</small></td><td>75,0 <small>±0,3</small></td><td>77,3 <small>±0,2</small></td><td>83,0 <small>±0,3</small></td><td>89,3 <small>±0,4</small></td></tr><tr><th>2100 üstü</th><td>59,3 <small>±0,2</small></td><td>76,7 <small>±0,6</small></td><td>79,4 <small>±0,5</small></td><td>83,4 <small>±0,7</small></td><td>88,9 <small>±0,8</small></td></tr></tbody></table></div></details></figure></div>
+</div>
+</section>
+
+<section class="kap bolum">
+<div class="yan orta"><div><h2>Nasıl ölçtük?</h2>
+<ol class="adim">
+<li>Stockfish’in kendi oyunlarından, iki tarafın aşağı yukarı eşit durduğu bir konum seçtik.</li>
+<li>Hangi taşların, hangi karelerden eksileceğini kurayla belirledik. Örnekte beyazın bir atı, siyahın üç piyonu kalktı.</li>
+<li>Oyunu oynattık; bir taraf ezici üstünlüğünü koruduğunda sonunu beklemeden kazanmış saydık. Sonra aynı konuma dönüp eksikleri taraflar arasında değiştirdik ve bir oyun daha oynattık. Böylece konumun kendi üstünlüğü ile ilk hamle avantajı birbirini götürdü.</li>
+<li>Bunu binlerce konumda yineledik ve sonuçları tek bir hesaba koyduk: Hangi taş farkını kaç piyon dengeliyor?</li>
+</ol></div>
+<div class="tahtalar">
+<figure><svg class="mt" viewBox="-1 -1 290 290" role="img" aria-label="Birinci oyun: beyazın c3 atı, siyahın b7, d5 ve g7 piyonları eksik"><rect x="0" y="0" width="36" height="36" class="ka"/><rect x="36" y="0" width="36" height="36" class="kk"/><rect x="72" y="0" width="36" height="36" class="ka"/><rect x="108" y="0" width="36" height="36" class="kk"/><rect x="144" y="0" width="36" height="36" class="ka"/><rect x="180" y="0" width="36" height="36" class="kk"/><rect x="216" y="0" width="36" height="36" class="ka"/><rect x="252" y="0" width="36" height="36" class="kk"/><rect x="0" y="36" width="36" height="36" class="kk"/><rect x="36" y="36" width="36" height="36" class="ka"/><rect x="72" y="36" width="36" height="36" class="kk"/><rect x="108" y="36" width="36" height="36" class="ka"/><rect x="144" y="36" width="36" height="36" class="kk"/><rect x="180" y="36" width="36" height="36" class="ka"/><rect x="216" y="36" width="36" height="36" class="kk"/><rect x="252" y="36" width="36" height="36" class="ka"/><rect x="0" y="72" width="36" height="36" class="ka"/><rect x="36" y="72" width="36" height="36" class="kk"/><rect x="72" y="72" width="36" height="36" class="ka"/><rect x="108" y="72" width="36" height="36" class="kk"/><rect x="144" y="72" width="36" height="36" class="ka"/><rect x="180" y="72" width="36" height="36" class="kk"/><rect x="216" y="72" width="36" height="36" class="ka"/><rect x="252" y="72" width="36" height="36" class="kk"/><rect x="0" y="108" width="36" height="36" class="kk"/><rect x="36" y="108" width="36" height="36" class="ka"/><rect x="72" y="108" width="36" height="36" class="kk"/><rect x="108" y="108" width="36" height="36" class="ka"/><rect x="144" y="108" width="36" height="36" class="kk"/><rect x="180" y="108" width="36" height="36" class="ka"/><rect x="216" y="108" width="36" height="36" class="kk"/><rect x="252" y="108" width="36" height="36" class="ka"/><rect x="0" y="144" width="36" height="36" class="ka"/><rect x="36" y="144" width="36" height="36" class="kk"/><rect x="72" y="144" width="36" height="36" class="ka"/><rect x="108" y="144" width="36" height="36" class="kk"/><rect x="144" y="144" width="36" height="36" class="ka"/><rect x="180" y="144" width="36" height="36" class="kk"/><rect x="216" y="144" width="36" height="36" class="ka"/><rect x="252" y="144" width="36" height="36" class="kk"/><rect x="0" y="180" width="36" height="36" class="kk"/><rect x="36" y="180" width="36" height="36" class="ka"/><rect x="72" y="180" width="36" height="36" class="kk"/><rect x="108" y="180" width="36" height="36" class="ka"/><rect x="144" y="180" width="36" height="36" class="kk"/><rect x="180" y="180" width="36" height="36" class="ka"/><rect x="216" y="180" width="36" height="36" class="kk"/><rect x="252" y="180" width="36" height="36" class="ka"/><rect x="0" y="216" width="36" height="36" class="ka"/><rect x="36" y="216" width="36" height="36" class="kk"/><rect x="72" y="216" width="36" height="36" class="ka"/><rect x="108" y="216" width="36" height="36" class="kk"/><rect x="144" y="216" width="36" height="36" class="ka"/><rect x="180" y="216" width="36" height="36" class="kk"/><rect x="216" y="216" width="36" height="36" class="ka"/><rect x="252" y="216" width="36" height="36" class="kk"/><rect x="0" y="252" width="36" height="36" class="kk"/><rect x="36" y="252" width="36" height="36" class="ka"/><rect x="72" y="252" width="36" height="36" class="kk"/><rect x="108" y="252" width="36" height="36" class="ka"/><rect x="144" y="252" width="36" height="36" class="kk"/><rect x="180" y="252" width="36" height="36" class="ka"/><rect x="216" y="252" width="36" height="36" class="kk"/><rect x="252" y="252" width="36" height="36" class="ka"/><use href="#tR" x="8.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tB" x="80.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tQ" x="116.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tK" x="152.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tB" x="188.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tR" x="260.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="8.6" y="36.2" width="18.9" height="34.0" class="sh"/><rect x="37.5" y="37.5" width="33" height="33" class="bosk"/><use href="#tP" x="44.6" y="36.2" width="18.9" height="34.0" class="gol"/><use href="#tP" x="188.6" y="36.2" width="18.9" height="34.0" class="sh"/><rect x="217.5" y="37.5" width="33" height="33" class="bosk"/><use href="#tP" x="224.6" y="36.2" width="18.9" height="34.0" class="gol"/><use href="#tP" x="260.6" y="36.2" width="18.9" height="34.0" class="sh"/><use href="#tN" x="80.6" y="72.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="152.6" y="72.2" width="18.9" height="34.0" class="sh"/><use href="#tN" x="260.6" y="72.2" width="18.9" height="34.0" class="sh"/><use href="#tB" x="44.6" y="108.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="80.6" y="108.2" width="18.9" height="34.0" class="sh"/><rect x="109.5" y="109.5" width="33" height="33" class="bosk"/><use href="#tP" x="116.6" y="108.2" width="18.9" height="34.0" class="gol"/><use href="#tP" x="152.6" y="144.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="188.6" y="144.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="8.6" y="180.2" width="18.9" height="34.0" class="bz"/><rect x="73.5" y="181.5" width="33" height="33" class="bosk"/><use href="#tN" x="80.6" y="180.2" width="18.9" height="34.0" class="gol"/><use href="#tN" x="188.6" y="180.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="44.6" y="216.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="80.6" y="216.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="116.6" y="216.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="224.6" y="216.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="260.6" y="216.2" width="18.9" height="34.0" class="bz"/><use href="#tR" x="8.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tB" x="80.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tQ" x="116.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tK" x="152.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tR" x="260.6" y="252.2" width="18.9" height="34.0" class="bz"/><rect x="0" y="0" width="288" height="288" class="cer"/></svg><figcaption>Birinci oyun: beyazın bir atı, siyahın üç piyonu eksik.</figcaption></figure>
+<figure><svg class="mt" viewBox="-1 -1 290 290" role="img" aria-label="İkinci oyun: siyahın c6 atı, beyazın b2, e4 ve g2 piyonları eksik"><rect x="0" y="0" width="36" height="36" class="ka"/><rect x="36" y="0" width="36" height="36" class="kk"/><rect x="72" y="0" width="36" height="36" class="ka"/><rect x="108" y="0" width="36" height="36" class="kk"/><rect x="144" y="0" width="36" height="36" class="ka"/><rect x="180" y="0" width="36" height="36" class="kk"/><rect x="216" y="0" width="36" height="36" class="ka"/><rect x="252" y="0" width="36" height="36" class="kk"/><rect x="0" y="36" width="36" height="36" class="kk"/><rect x="36" y="36" width="36" height="36" class="ka"/><rect x="72" y="36" width="36" height="36" class="kk"/><rect x="108" y="36" width="36" height="36" class="ka"/><rect x="144" y="36" width="36" height="36" class="kk"/><rect x="180" y="36" width="36" height="36" class="ka"/><rect x="216" y="36" width="36" height="36" class="kk"/><rect x="252" y="36" width="36" height="36" class="ka"/><rect x="0" y="72" width="36" height="36" class="ka"/><rect x="36" y="72" width="36" height="36" class="kk"/><rect x="72" y="72" width="36" height="36" class="ka"/><rect x="108" y="72" width="36" height="36" class="kk"/><rect x="144" y="72" width="36" height="36" class="ka"/><rect x="180" y="72" width="36" height="36" class="kk"/><rect x="216" y="72" width="36" height="36" class="ka"/><rect x="252" y="72" width="36" height="36" class="kk"/><rect x="0" y="108" width="36" height="36" class="kk"/><rect x="36" y="108" width="36" height="36" class="ka"/><rect x="72" y="108" width="36" height="36" class="kk"/><rect x="108" y="108" width="36" height="36" class="ka"/><rect x="144" y="108" width="36" height="36" class="kk"/><rect x="180" y="108" width="36" height="36" class="ka"/><rect x="216" y="108" width="36" height="36" class="kk"/><rect x="252" y="108" width="36" height="36" class="ka"/><rect x="0" y="144" width="36" height="36" class="ka"/><rect x="36" y="144" width="36" height="36" class="kk"/><rect x="72" y="144" width="36" height="36" class="ka"/><rect x="108" y="144" width="36" height="36" class="kk"/><rect x="144" y="144" width="36" height="36" class="ka"/><rect x="180" y="144" width="36" height="36" class="kk"/><rect x="216" y="144" width="36" height="36" class="ka"/><rect x="252" y="144" width="36" height="36" class="kk"/><rect x="0" y="180" width="36" height="36" class="kk"/><rect x="36" y="180" width="36" height="36" class="ka"/><rect x="72" y="180" width="36" height="36" class="kk"/><rect x="108" y="180" width="36" height="36" class="ka"/><rect x="144" y="180" width="36" height="36" class="kk"/><rect x="180" y="180" width="36" height="36" class="ka"/><rect x="216" y="180" width="36" height="36" class="kk"/><rect x="252" y="180" width="36" height="36" class="ka"/><rect x="0" y="216" width="36" height="36" class="ka"/><rect x="36" y="216" width="36" height="36" class="kk"/><rect x="72" y="216" width="36" height="36" class="ka"/><rect x="108" y="216" width="36" height="36" class="kk"/><rect x="144" y="216" width="36" height="36" class="ka"/><rect x="180" y="216" width="36" height="36" class="kk"/><rect x="216" y="216" width="36" height="36" class="ka"/><rect x="252" y="216" width="36" height="36" class="kk"/><rect x="0" y="252" width="36" height="36" class="kk"/><rect x="36" y="252" width="36" height="36" class="ka"/><rect x="72" y="252" width="36" height="36" class="kk"/><rect x="108" y="252" width="36" height="36" class="ka"/><rect x="144" y="252" width="36" height="36" class="kk"/><rect x="180" y="252" width="36" height="36" class="ka"/><rect x="216" y="252" width="36" height="36" class="kk"/><rect x="252" y="252" width="36" height="36" class="ka"/><use href="#tR" x="8.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tB" x="80.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tQ" x="116.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tK" x="152.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tB" x="188.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tR" x="260.6" y="0.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="8.6" y="36.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="44.6" y="36.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="188.6" y="36.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="224.6" y="36.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="260.6" y="36.2" width="18.9" height="34.0" class="sh"/><rect x="73.5" y="73.5" width="33" height="33" class="bosk"/><use href="#tN" x="80.6" y="72.2" width="18.9" height="34.0" class="gol"/><use href="#tP" x="152.6" y="72.2" width="18.9" height="34.0" class="sh"/><use href="#tN" x="260.6" y="72.2" width="18.9" height="34.0" class="sh"/><use href="#tB" x="44.6" y="108.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="80.6" y="108.2" width="18.9" height="34.0" class="sh"/><use href="#tP" x="116.6" y="108.2" width="18.9" height="34.0" class="sh"/><rect x="145.5" y="145.5" width="33" height="33" class="bosk"/><use href="#tP" x="152.6" y="144.2" width="18.9" height="34.0" class="gol"/><use href="#tP" x="188.6" y="144.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="8.6" y="180.2" width="18.9" height="34.0" class="bz"/><use href="#tN" x="80.6" y="180.2" width="18.9" height="34.0" class="bz"/><use href="#tN" x="188.6" y="180.2" width="18.9" height="34.0" class="bz"/><rect x="37.5" y="217.5" width="33" height="33" class="bosk"/><use href="#tP" x="44.6" y="216.2" width="18.9" height="34.0" class="gol"/><use href="#tP" x="80.6" y="216.2" width="18.9" height="34.0" class="bz"/><use href="#tP" x="116.6" y="216.2" width="18.9" height="34.0" class="bz"/><rect x="217.5" y="217.5" width="33" height="33" class="bosk"/><use href="#tP" x="224.6" y="216.2" width="18.9" height="34.0" class="gol"/><use href="#tP" x="260.6" y="216.2" width="18.9" height="34.0" class="bz"/><use href="#tR" x="8.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tB" x="80.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tQ" x="116.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tK" x="152.6" y="252.2" width="18.9" height="34.0" class="bz"/><use href="#tR" x="260.6" y="252.2" width="18.9" height="34.0" class="bz"/><rect x="0" y="0" width="288" height="288" class="cer"/></svg><figcaption>İkinci oyun: eksikler taraf değiştirdi.</figcaption></figure>
+</div></div>
+<h3 class="ara-b">Ölçüme neden güveniyoruz?</h3>
+<ul class="liste cift">
+<li><b>Yöntem bilinen yanıtı buldu.</b> Taş değerlerini bizim belirlediğimiz yapay oyunlar ürettik. Değerler 3 – 3,25 – 5 – 9 iken hesap 3,01 – 3,29 – 5,01 – 9,02 buldu.</li>
+<li><b>Görmediği oyunları bildi.</b> Tablomuz, kitabın eşit saydığı takaslarla yapılan 22 ayrı sınamanın hepsinde kazançlı çıkacak tarafı doğru gösterdi.</li>
+<li><b>Piyonlar toplanıyor.</b> Açılış ve orta oyunda iki piyon 2,1, dört piyon 4,0, altı piyon 6,1 piyon değerinde ölçüldü. Yalnız oyun sonunda altı piyon biraz geride kaldı: 5,6.</li>
+<li><b>Kurallar doğru işliyor.</b> Yazdığımız motorun hamle üretimini, yanıtı bilinen altı konumda 26 milyon hamle dizisi boyunca denetledik; sayılar birebir tuttu.</li>
+</ul>
+</section>
+
+<section class="kap bolum">
+<div class="yan genis"><div><h2>Bu sayılar neyi söylemez?</h2>
+<ul class="liste">
+<li><b>Son sözü söylemez.</b> Stockfish’e hamle başına daha çok düşünme payı verdikçe taşlar piyona göre biraz daha değerlendi. Artış yavaşlıyor, ama durduğunu göstermedik. Kusursuz oyundaki değerler bunlardan biraz yüksek olabilir.</li>
+<li><b>Taşlar tam toplanmaz.</b> İki at ve bir fil birlikte, tek tek toplamlarından güçlü. Tablomuz bu üçlüye karşı vezire 38 puan biçmişti, vezir 22 puan alabildi.</li>
+<li><b>Her at aynı at değildir.</b> Buradaki sayılar binlerce konumun ortalaması. Köşede sıkışmış bir at bundan az, merkezde duran bir at bundan çok eder.</li>
+<li><b>İnsanlar için kesin bir tablo vermez.</b> İnsan oyunlarını yalnız izledik. O sayılar, kimin hangi takası neden yaptığından da etkilenir.</li>
+</ul></div>
+<figure>
+<div class="kutular iki2"><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="At: 2190 3,34, 2590 3,47, 2900 3,64, 3160 3,77"><use href="#tN" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">At</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><text class="tik" x="0" y="153">+1</text><text class="tik" x="0" y="115">+2</text><text class="tik" x="0" y="77">+3</text><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 3</text><path class="cz" d="M37.0 183.1L75.0 178.2L113.0 171.6L151.0 166.8"/><path class="hat" d="M37.0 185.3V180.8"/><circle class="nk" cx="37.0" cy="183.1" r="4.5"/><text class="dg" x="37.0" y="171.8" text-anchor="middle">3,34</text><text class="tik" x="37.0" y="232" text-anchor="middle">2190</text><path class="hat" d="M75.0 179.8V176.6"/><circle class="nk" cx="75.0" cy="178.2" r="4.5"/><text class="tik" x="75.0" y="232" text-anchor="middle">2590</text><path class="hat" d="M113.0 173.2V170.0"/><circle class="nk" cx="113.0" cy="171.6" r="4.5"/><text class="tik" x="113.0" y="232" text-anchor="middle">2900</text><path class="hat" d="M151.0 169.4V164.1"/><circle class="nk" cx="151.0" cy="166.8" r="4.5"/><text class="dg" x="151.0" y="155.1" text-anchor="middle">3,77</text><text class="tik" x="151.0" y="232" text-anchor="middle">3160</text></svg><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="Fil: 2190 3,57, 2590 3,64, 2900 3,82, 3160 3,94"><use href="#tB" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">Fil</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 3</text><path class="cz" d="M37.0 174.3L75.0 171.9L113.0 164.7L151.0 160.4"/><path class="hat" d="M37.0 178.7V170.0"/><circle class="nk" cx="37.0" cy="174.3" r="4.5"/><text class="dg" x="37.0" y="161.0" text-anchor="middle">3,57</text><text class="tik" x="37.0" y="232" text-anchor="middle">2190</text><path class="hat" d="M75.0 174.6V169.1"/><circle class="nk" cx="75.0" cy="171.9" r="4.5"/><text class="tik" x="75.0" y="232" text-anchor="middle">2590</text><path class="hat" d="M113.0 167.1V162.2"/><circle class="nk" cx="113.0" cy="164.7" r="4.5"/><text class="tik" x="113.0" y="232" text-anchor="middle">2900</text><path class="hat" d="M151.0 164.4V156.4"/><circle class="nk" cx="151.0" cy="160.4" r="4.5"/><text class="dg" x="151.0" y="147.4" text-anchor="middle">3,94</text><text class="tik" x="151.0" y="232" text-anchor="middle">3160</text></svg><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="Kale: 2190 5,20, 2590 5,25, 2900 5,54, 3160 5,69"><use href="#tR" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">Kale</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 5</text><path class="cz" d="M37.0 188.3L75.0 186.5L113.0 175.4L151.0 169.8"/><path class="hat" d="M37.0 191.2V185.4"/><circle class="nk" cx="37.0" cy="188.3" r="4.5"/><text class="dg" x="37.0" y="176.4" text-anchor="middle">5,20</text><text class="tik" x="37.0" y="232" text-anchor="middle">2190</text><path class="hat" d="M75.0 188.4V184.6"/><circle class="nk" cx="75.0" cy="186.5" r="4.5"/><text class="tik" x="75.0" y="232" text-anchor="middle">2590</text><path class="hat" d="M113.0 177.2V173.5"/><circle class="nk" cx="113.0" cy="175.4" r="4.5"/><text class="tik" x="113.0" y="232" text-anchor="middle">2900</text><path class="hat" d="M151.0 172.8V166.8"/><circle class="nk" cx="151.0" cy="169.8" r="4.5"/><text class="dg" x="151.0" y="157.8" text-anchor="middle">5,69</text><text class="tik" x="151.0" y="232" text-anchor="middle">3160</text></svg><svg class="pn" viewBox="0 0 176 238" role="img" aria-label="Vezir: 2190 10,79, 2590 10,95, 2900 11,40, 3160 11,55"><use href="#tQ" x="0.8" y="3.0" width="24.4" height="44.0" class="ik"/><text class="pb" x="35" y="44">Vezir</text><path class="kil" d="M0 158H176"/><path class="kil" d="M0 120H176"/><path class="kil" d="M0 82H176"/><path class="kit" d="M0 196H176"/><text class="tik" x="176" y="212" text-anchor="end">kitap 9</text><path class="cz" d="M37.0 128.2L75.0 121.8L113.0 104.8L151.0 99.0"/><path class="hat" d="M37.0 135.0V121.3"/><circle class="nk" cx="37.0" cy="128.2" r="4.5"/><text class="dg" x="37.0" y="112.3" text-anchor="middle">10,79</text><text class="tik" x="37.0" y="232" text-anchor="middle">2190</text><path class="hat" d="M75.0 126.5V117.2"/><circle class="nk" cx="75.0" cy="121.8" r="4.5"/><text class="tik" x="75.0" y="232" text-anchor="middle">2590</text><path class="hat" d="M113.0 109.3V100.4"/><circle class="nk" cx="113.0" cy="104.8" r="4.5"/><text class="tik" x="113.0" y="232" text-anchor="middle">2900</text><path class="hat" d="M151.0 106.0V92.0"/><circle class="nk" cx="151.0" cy="99.0" r="4.5"/><text class="dg" x="151.0" y="83.0" text-anchor="middle">11,55</text><text class="tik" x="151.0" y="232" text-anchor="middle">3160</text></svg></div>
+<figcaption>Aynı deneme, dört ayrı güçteki Stockfish ile. Altta motorun yaklaşık Elo gücü, kesikli çizgide kitaptaki değer var.</figcaption>
+<details><summary>Sayıları göster</summary><div class="kaydir"><table><thead><tr><th>Hamle başına</th><th>At</th><th>Fil</th><th>Kale</th><th>Vezir</th><th>Fil çifti</th></tr></thead><tbody><tr><th>250 konum, 2190 Elo</th><td>3,34 <small>±0,03</small></td><td>3,57 <small>±0,06</small></td><td>5,20 <small>±0,04</small></td><td>10,79 <small>±0,09</small></td><td>0,21 <small>±0,10</small></td></tr><tr><th>1.000 konum, 2590 Elo</th><td>3,47 <small>±0,02</small></td><td>3,64 <small>±0,04</small></td><td>5,25 <small>±0,02</small></td><td>10,95 <small>±0,06</small></td><td>0,36 <small>±0,07</small></td></tr><tr><th>4.000 konum, 2900 Elo</th><td>3,64 <small>±0,02</small></td><td>3,82 <small>±0,03</small></td><td>5,54 <small>±0,02</small></td><td>11,40 <small>±0,06</small></td><td>0,39 <small>±0,06</small></td></tr><tr><th>16.000 konum, 3160 Elo</th><td>3,77 <small>±0,03</small></td><td>3,94 <small>±0,05</small></td><td>5,69 <small>±0,04</small></td><td>11,55 <small>±0,09</small></td><td>0,52 <small>±0,10</small></td></tr></tbody></table></div></details>
+</figure></div>
+</section>
+
+<section class="kap bolum">
+<div class="iki"><h2>Başkaları ne buldu?</h2>
+<div class="metin"><p>Kendi sonucumuzu çıkardıktan sonra yayımlanmış değerlere de baktık. En yakını, satranç motorları üzerinde çalışan büyükusta Larry Kaufman’ın 2021 tablosu.</p>
+<p>Steven Pav da Stockfish’e taş eksilterek oyun oynatmış, ama çok daha düşük değerler bulmuş. Orada taşlar yalnız bir taraftan alınıyor. Farkın nedenini kesin bilmiyoruz. Kendi ilk denemelerimizde, bir taraf çok üstünken sonuç hep aynı çıktığı için veziri biz de ucuz bulmuştuk; bu yüzden asıl denemede iki tarafı dengede tuttuk.</p></div></div>
+<figure>
+<table class="kars"><thead><tr><th>Kaynak</th><th>At</th><th>Fil</th><th>Kale</th><th>Vezir</th></tr></thead><tbody>
+<tr class="biz"><th>Bu ölçüm<small>eksik taş denemesi, güçlü oyun</small></th><td>3,68</td><td>3,85</td><td>5,58</td><td>11,45</td></tr>
+<tr><th><a href="https://en.wikipedia.org/wiki/Chess_piece_relative_value">Ders kitabı</a><small>kökeni 18. yüzyıl, Modena okulu</small></th><td>3</td><td>3</td><td>5</td><td>9</td></tr>
+<tr><th><a href="https://en.wikipedia.org/wiki/Chess_piece_relative_value#Larry_Kaufman's_2021_system">Kaufman, 2021</a><small>tahtada vezir varken; motorlarla çalışma deneyimi</small></th><td>4</td><td>4+</td><td>6</td><td>11</td></tr>
+<tr><th><a href="https://en.wikipedia.org/wiki/Chess_piece_relative_value#Larry_Kaufman's_2021_system">Kaufman, 2021</a><small>vezirler çıktıktan sonra</small></th><td>3</td><td>3+</td><td>5</td><td>–</td></tr>
+<tr><th><a href="https://arxiv.org/abs/2009.04374">AlphaZero, 2020</a><small>10.000 kendi kendine oyunun izlenmesi</small></th><td>3,05</td><td>3,33</td><td>5,63</td><td>9,5</td></tr>
+<tr><th><a href="https://arxiv.org/abs/2509.04691">Pav, 2025</a><small>3 milyon insan oyununun izlenmesi</small></th><td>2,9</td><td>3,2</td><td>4,6</td><td>9,6</td></tr>
+<tr><th><a href="https://arxiv.org/abs/2509.04691">Pav, 2025</a><small>Stockfish, taş tek taraftan alınarak</small></th><td>2,7</td><td>2,9</td><td>3,6</td><td>4,9</td></tr>
+</tbody></table>
+</figure>
+</section>
+</main>
+
+<footer><div class="kap">
+<p>Ölçüm tarihi 30 Aralık 2026. İnsan oyunları <a href="https://database.lichess.org/">Lichess açık veri tabanından</a> (Eylül 2025, CC0), oyuncu program <a href="https://stockfishchess.org/">Stockfish 18</a>.</p>
+<p>Deneyin tasarımı, yazılımı ve bu sayfa bir yapay zekâ modeli olan <span class="claude">Claude</span> ile hazırlandı.</p>
+</div></footer>
+
+<script>
+{
+const V={"evre":{"acilis":{"P":1,"N":3.822,"B":4.129,"R":5.253,"Q":11.494,"cift":0.182,"L":1.2517,"c":0.7246},"orta":{"P":1,"N":3.877,"B":4.044,"R":5.703,"Q":11.725,"cift":0.327,"L":1.2988,"c":0.9441},"son":{"P":1,"N":3.331,"B":3.39,"R":5.795,"Q":11.122,"cift":0.78,"L":1.5431,"c":1.4704}},"sinama":[["N","B",{"acilis":[40,552],"orta":[43,276]}],["N","PPP",{"acilis":[68,516],"orta":[69,232]}],["B","PPP",{"acilis":[82,472],"orta":[76,246]}],["R","PPPPP",{"acilis":[52,458],"orta":[65,274]}],["NB","RP",{"acilis":[88,492],"orta":[78,266]}],["R","NPP",{"acilis":[33,452],"orta":[44,256]}],["R","BPP",{"acilis":[20,508],"orta":[43,274]}],["Q","RPPPP",{"acilis":[92,546],"orta":[90,238]}],["QP","RR",{"acilis":[94,522],"orta":[81,242]}],["Q","NBPPP",{"acilis":[52,476],"orta":[60,244]}],["Q","NNB",{"acilis":[22,532]}],["BB","NN",{"acilis":[70,474]}]]};
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",T=["Q","R","B","N","P"],AD={P:"piyon",N:"at",B:"fil",R:"kale",Q:"vezir"},EN={P:6,N:2,B:2,R:2,Q:1},KIT={P:1,N:3,B:3,R:5,Q:9};
+const d={sol:{},sag:{}};let evre="acilis";
+const ac=x=>Object.fromEntries(T.map(t=>[t,[...x].filter(c=>c===t).length])),im=o=>T.map(t=>o[t]).join("");
+const yukle=([p,q])=>{d.sol=ac(p);d.sag=ac(q)};
+const vir=(x,n=1)=>x.toFixed(n).replace(".",",");
+const el=(ad,oz,ana)=>{const e=document.createElementNS(NS,ad);for(const k in oz)e.setAttribute(k,oz[k]);ana&&ana.append(e);return e};
+const sonuc=f=>{const v=V.evre[evre],x=v.L*f,k=1/(1+Math.exp(v.c-x)),m=1/(1+Math.exp(v.c+x));return{k,m,b:1-k-m,p:k+(1-k-m)/2}};
+const svg=$("tzs"),yer=el("path",{stroke:"#5d90a4","stroke-width":1.5},svg),ayak=el("use",{href:"#tP"},svg),orta=el("g",{},svg),kg=el("g",{class:"kir"},orta),kc=el("path",{stroke:"#9cc3d2","stroke-width":2,"stroke-dasharray":"7 6",fill:"none"},kg),ky=el("text",{},kg),kr=el("g",{class:"kir"},orta),kk=el("rect",{fill:"#fff"},kr),tg=el("g",{},kr);
+ky.textContent="kitap";
+const ciz=()=>{
+ const v=V.evre[evre],w=svg.clientWidth||340,dar=w<640,L=Math.min(w/2-6,500),b=dar?62:104,ic=dar?20:44,H=dar?216:338,yP=dar?138:214,zem=H-6,ad=dar?31:60;
+ let f=0,k=0;for(const t of T){const n=d.sol[t]-d.sag[t];f+=n*v[t];k+=n*KIT[t]}
+ f+=((d.sol.B>0)-(d.sag.B>0))*v.cift;
+ const o=sonuc(f),q=sonuc(k),aci=p=>-(p-.5)*24;
+ svg.setAttribute("viewBox",`0 0 ${w} ${H}`);svg.style.height=H+"px";
+ yer.setAttribute("d",`M${w/2-L} ${zem}H${w/2+L}`);
+ const bh=(zem-yP)/102.5*180;ayak.setAttribute("x",w/2-bh/3.6);ayak.setAttribute("y",zem-bh*176/180);ayak.setAttribute("width",bh/1.8);ayak.setAttribute("height",bh);
+ orta.setAttribute("transform",`translate(${w/2} ${yP})`);
+ kc.setAttribute("d",`M${-L} 0H${L}`);const sagda=o.p>=q.p;ky.setAttribute("x",sagda?L:-L);ky.setAttribute("y",20);ky.setAttribute("text-anchor",sagda?"end":"start");
+ for(const[a,z]of[["x",-L],["y",-3],["width",2*L],["height",dar?5:6]])kk.setAttribute(a,z);
+ kr.style.transform=`rotate(${aci(o.p)}deg)`;kg.style.transform=`rotate(${aci(q.p)}deg)`;
+ tg.replaceChildren();
+ for(const[y,i]of[["sol",-1],["sag",1]]){const l=T.flatMap(t=>Array(d[y][t]).fill(t)),n=l.length,sp=Math.min(ad,(L-ic-b*.24)/Math.max(n,1)),m=(ic+L)/2;
+  l.forEach((t,j)=>{const x=i*(m+(j-(n-1)/2)*sp);el("use",{href:"#t"+t,x:x-b/3.6,y:-3-b*176/180,width:b/1.8,height:b,stroke:"#0a4257","stroke-width":1.2},tg)})}
+ const pl=Math.round(100*o.p);$("pl").textContent=pl;$("pr").textContent=100-pl;
+ const ag=(x,ad)=>ad+(Math.abs(x)<.05?"iki taraf denk":`${x>0?"sol":"sağ"} ${vir(Math.abs(x),Number.isInteger(x)?0:1)} piyon ağır`);
+ $("fo").textContent=ag(f,"Ölçüm: ");$("fk").textContent=ag(k,"Kitap: ");
+ const g=[Math.round(100*o.k),0,Math.round(100*o.m)];g[1]=100-g[0]-g[2];[...$("gb").children].forEach((e,i)=>e.style.flexGrow=Math.max(g[i],.4));
+ $("g1").textContent=`Sol kazanır: ${g[0]}`;$("g2").textContent=`Berabere: ${g[1]}`;$("g3").textContent=`Sağ kazanır: ${g[2]}`;
+ let y="";const a=im(d.sol),c=im(d.sag);
+ for(const[p,r,z]of V.sinama){const u=im(ac(p)),t=im(ac(r)),ev=z[evre];if(ev&&(u===a&&t===c||u===c&&t===a)){const n=u===a?ev[0]:100-ev[0];y=`Bu takası bu evrede ayrıca ${ev[1]} oyunda oynattık: sol taraf 100 oyunda ${n} puan aldı.`}}
+ $("oy").textContent=y||(/[1-9]/.test(a+c)?"Bu takas ayrıca oynatılmadı; sonuç, ölçtüğümüz değerlerden hesaplanıyor.":"Terazi boş. Aşağıdaki artılarla taş koyun.");
+ for(const e of document.querySelectorAll(".say")){const n=d[e.dataset.y][e.dataset.t];e.querySelector("b").textContent=n;e.classList.toggle("yok",!n);const[x,z]=e.querySelectorAll("button");x.disabled=!n;z.disabled=n>=EN[e.dataset.t]}
+};
+for(const[y,ad,ek,ci]of[["sol","Sol taraf","Sol tarafa","Sol taraftan"],["sag","Sağ taraf","Sağ tarafa","Sağ taraftan"]]){
+ const g=document.createElement("div");g.setAttribute("role","group");g.setAttribute("aria-label",ad);g.innerHTML=`<h3>${ad}</h3>`+[...T].reverse().map(t=>`<div class="say" data-y="${y}" data-t="${t}"><button type="button" aria-label="${ci} bir ${AD[t]} çıkar">−</button><span><svg viewBox="8 0 84 178" aria-hidden="true"><use href="#t${t}" width="100" height="180"/></svg><span>${AD[t]}</span><b>0</b></span><button type="button" aria-label="${ek} bir ${AD[t]} ekle">+</button></div>`).join("");
+ $("kf").append(g)}
+$("kf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.parentNode.dataset,i=b===b.parentNode.lastElementChild?1:-1;d[s.y][s.t]=Math.max(0,Math.min(EN[s.t],d[s.y][s.t]+i));ciz()});
+document.querySelectorAll("[name=evre]").forEach(r=>{r.addEventListener("change",()=>{evre=r.value;ciz()});if(r.checked)evre=r.value});
+document.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>{yukle(V.sinama[b.dataset.i]);ciz()}));
+yukle(V.sinama[4]);ciz();new ResizeObserver(ciz).observe(svg.parentNode);
+// işaretçiyle bilgi kutusu
+const ip=document.createElement("div");ip.className="ip";ip.hidden=true;document.body.append(ip);
+const bak=e=>{const h=e.target.closest&&e.target.closest("[data-m]");if(!h){ip.hidden=true;return}ip.textContent=h.dataset.m;ip.hidden=false;const g=document.documentElement.clientWidth,w=ip.offsetWidth,u=ip.offsetHeight;ip.style.left=Math.max(8,Math.min(g-w-8,e.clientX+14))+scrollX+"px";ip.style.top=(e.clientY-u-14<4?e.clientY+18:e.clientY-u-14)+scrollY+"px"};
+addEventListener("pointermove",bak);addEventListener("pointerdown",bak);addEventListener("scroll",()=>ip.hidden=true,{passive:true});document.addEventListener("pointerleave",()=>ip.hidden=true);
+}
+</script>
+</body>
+</html>
